@@ -216,7 +216,7 @@ module.exports = [
   cover: "sp-azan-counter",
   readTime: 5,
   collections: ["islamic-gifts", "islamic-essentials", "gifts-toys"],
-  quickAnswer: "For parents and elders: the <b>AL-Fatiha Azan & Digital Tasbih</b> (Rs 1,850) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the <b>Pearl Tasbih & Counter Gift Box</b> (Rs 349, 12 colours). For travellers: the <b>Digital Tasbih with Qibla Compass</b> (Rs 799). For kids' Eidi: the <b>Racing Toy Cars Set</b> or a <b>Mini Fidget Spinner pair</b>.",
+  quickAnswer: "For parents and elders: the <b>AL-Fatiha Azan & Digital Tasbih</b> (Rs 2,049) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the <b>Pearl Tasbih & Counter Gift Box</b> (Rs 349, 12 colours). For travellers: the <b>Digital Tasbih with Qibla Compass</b> (Rs 799). For kids' Eidi: the <b>Racing Toy Cars Set</b> or a <b>Mini Fidget Spinner pair</b>.",
   picks: [
     ["sp-azan-counter", "Parents & elders"],
     ["sp-pearl-tasbih", "Friends · giveaways · weddings"],
