@@ -284,10 +284,17 @@ function productPage(p, products) {
     </div>`
     : "";
   const colorPicker = hasChoice
-    ? `<fieldset class="opt"><legend>${esc(p.colorLabel || "Colour")}: <b id="color-name">${esc(firstColor.name)}</b></legend>
+    ? `<fieldset class="opt" id="color-opt"><legend>${esc(p.colorLabel || "Colour")}: <b id="color-name">${esc(firstColor.name)}</b></legend>
       <div class="swatches">${colors
         .map((c, i) => `<label class="swatch" title="${esc(c.name)}"><input type="radio" name="color" value="${esc(c.name)}" ${i ? "" : "checked"} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span style="--sw:${COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`)
         .join("")}</div></fieldset>`
+    : "";
+  // Multi-packs (e.g. Paper Soap "Pack of 5"): pick one; a pack can carry FREE delivery for the whole order
+  const packPicker = (p.packs || []).length
+    ? `<fieldset class="opt opt-pack"><legend>Choose pack</legend><div class="seg seg-pack">
+        <label><input type="radio" name="pack" value="" data-price="${p.price}" data-old="${p.oldPrice || 0}" checked><span>Single<small>${rs(p.price)}</small></span></label>
+        ${p.packs.map((k) => `<label><input type="radio" name="pack" value="${esc(k.id)}" data-price="${k.price}" data-old="${k.oldPrice || 0}" data-label="${esc(k.label)}" data-pack-qty="${k.qty}"${k.mixed ? ` data-mixed="${esc(k.mixed)}"` : ""}${k.freeDelivery ? " data-free-delivery" : ""}><span>${esc(k.label)}${k.mixed ? `<em class="pack-mixed">${k.qty} mixed colours</em>` : ""}<small>${rs(k.price)}${k.freeDelivery ? " · FREE delivery" : ""}</small></span></label>`).join("")}
+      </div><p class="opt-note" id="pack-note" hidden></p></fieldset>`
     : "";
   const locPicker = p.locationPricing
     ? `<fieldset class="opt"><legend>Delivery city</legend><div class="seg">
@@ -307,6 +314,7 @@ function productPage(p, products) {
     <ul class="pdp-highlights">${(p.highlights || []).slice(0, 4).map((h) => `<li>${icon("check")}${esc(h)}</li>`).join("")}</ul>
     <form class="pdp-form" id="pdp-form" data-product="${cartPayload(p)}">
       ${locPicker}
+      ${packPicker}
       ${colorPicker}
       ${partsPicker}
       <div class="pdp-actions">

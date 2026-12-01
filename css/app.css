@@ -615,6 +615,10 @@ body.has-sticky-buy .wa-float, body.page-checkout .wa-float { bottom: 84px; }
 .track-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
 .track-form .btn { padding-left: 1.1rem; padding-right: 1.1rem; }
 .seg-tabs { max-width: 360px; }
+.seg-pack span { flex-direction: column; gap: .1rem; line-height: 1.25; }
+.seg-pack .pack-mixed { display: block; font-style: normal; font-size: .78rem; font-weight: 600; }
+.seg-pack small { font-size: .76rem; font-weight: 600; color: var(--ink-3); }
+.seg-pack input:checked + span small { color: var(--brand); }
 .track-form { display: flex; gap: .6rem; }
 .track-form input { flex: 1; min-width: 0; height: 52px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 1rem; font-size: 16px; outline: none; }
 .track-form input:focus { border-color: var(--brand); }

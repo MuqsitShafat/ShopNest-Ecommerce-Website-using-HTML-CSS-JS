@@ -98,7 +98,7 @@
       if (dup) { dup.qty += it.qty; list = list.filter((i) => i !== it); dup.colors = Array(dup.qty).fill(color); }
       else {
         it.color = color; it.key = newKey; it.colors = Array(it.qty).fill(color);
-        const p = catalog && catalog.find((x) => x.id === it.id);
+        const p = catalog && catalog.find((x) => x.id === (it.baseId || it.id));
         const c = p && (p.colors || []).find((x) => x.name === color);
         if (c && c.img !== undefined && p.images[c.img]) it.img = p.images[c.img];
       }
@@ -108,6 +108,7 @@
     clear() { this.save([]); },
     count() { return this.get().reduce((s, i) => s + i.qty, 0); },
     subtotal() { return this.get().reduce((s, i) => s + i.price * i.qty, 0); },
+    freeShip() { return this.get().some((i) => i.freeShip); }, // e.g. Paper Soap Pack of 5 = FREE delivery
   };
 
   /* ---------- toast ---------- */
@@ -165,6 +166,7 @@
   /* ---------- free-shipping progress ---------- */
   function shipProgressHTML(subtotal) {
     if (subtotal <= 0) return "";
+    if (subtotal < RULES.free && Cart.freeShip()) return `🎉 Your Pack of 5 gets <b>FREE delivery!</b><div class="ship-bar"><i style="width:100%"></i></div>`;
     if (subtotal >= RULES.free) return `🎉 You've unlocked <b>FREE delivery!</b><div class="ship-bar"><i style="width:100%"></i></div>`;
     const pct = Math.min(100, (subtotal / RULES.free) * 100);
     return `Add <b>${money(RULES.free - subtotal)}</b> more for <b>FREE delivery</b><div class="ship-bar"><i style="width:${pct}%"></i></div>`;
@@ -172,7 +174,7 @@
   function paintShip(el, subtotal) {
     if (!el) return;
     el.innerHTML = shipProgressHTML(subtotal);
-    el.classList.toggle("is-free", subtotal >= RULES.free);
+    el.classList.toggle("is-free", subtotal > 0 && (subtotal >= RULES.free || Cart.freeShip()));
   }
 
   /* ---------- cart line markup (shared with checkout) ---------- */
@@ -417,7 +419,7 @@
 
   function upsellHTML(visible = 3) {
     const sub = Cart.subtotal();
-    if (!catalog || sub <= 0 || sub >= RULES.free) return "";
+    if (!catalog || sub <= 0 || sub >= RULES.free || Cart.freeShip()) return "";
     const gap = RULES.free - sub;
     const items = Cart.get();
     const inCart = new Set(items.map((i) => i.id));

@@ -2386,6 +2386,17 @@
         "Is it safe for kids?",
         "Yes — it's gentle soap in sheet form, great for school bags."
       ]
+    ],
+    "packs": [
+      {
+        "id": "5",
+        "label": "Pack of 5",
+        "qty": 5,
+        "price": 499,
+        "oldPrice": 750,
+        "freeDelivery": true,
+        "mixed": "Mixed colours"
+      }
     ]
   },
   {

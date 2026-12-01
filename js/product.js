@@ -51,6 +51,7 @@
   const colorName = $("#color-name");
   const waBtn = $("#wa-order");
   let price = product.price;
+  let pack = null; // selected multi-pack, e.g. { id: "5", label: "Pack of 5", qty: 5, freeDelivery: true }
   window.SN.track && window.SN.track("ViewContent", { content_ids: [product.id], content_name: product.name, content_type: "product", value: price, currency: "PKR" });
 
   const partsBox = form.querySelector("[data-parts]");
@@ -59,6 +60,7 @@
       // e.g. "Vented Detangling Brush: Mint Green, Teardrop Detangling Brush: Pink, ..."
       return [...partsBox.querySelectorAll(".part-opt")].map((f) => `${f.dataset.partLabel}: ${f.querySelector("input:checked")?.value || ""}`).join(", ");
     }
+    if (pack && pack.mixed) return pack.mixed; // packs ship in mixed colours
     return form.querySelector('input[name="color"]:checked')?.value || null;
   };
   if (partsBox) partsBox.addEventListener("change", (e) => {
@@ -75,7 +77,7 @@
     if (!waBtn) return;
     const tpl = waBtn.dataset.template || "";
     const color = selectedColor();
-    let text = tpl.replace(" ({colour})", color ? ` (${color})` : "");
+    let text = tpl.replace(" ({colour})", (pack ? ` — ${pack.label}` : "") + (color ? ` (${color})` : ""));
     text = text.replace(/Price: Rs [\d,]+/, `Price: ${money(price)}${qty() > 1 ? " × " + qty() : ""}`);
     text = text.replace(/Link: .*/, "Link: " + location.href.split(/[?#]/)[0]);
     waBtn.href = `https://wa.me/${window.SN.RULES.wa}?text=${encodeURIComponent(text)}`;
@@ -85,6 +87,22 @@
     if (e.target.name === "color") {
       if (colorName) colorName.textContent = e.target.value;
       if (e.target.dataset.img !== undefined) goTo(+e.target.dataset.img);
+    }
+    if (e.target.name === "pack") {
+      const r = e.target;
+      pack = r.value ? { id: r.value, label: r.dataset.label, qty: +r.dataset.packQty, mixed: r.dataset.mixed || "", freeDelivery: r.hasAttribute("data-free-delivery") } : null;
+      const colorOpt = $("#color-opt");
+      if (colorOpt) colorOpt.hidden = !!(pack && pack.mixed); // no colour choice for a mixed pack
+      if (pack && pack.mixed) goTo(0);
+      price = +r.dataset.price;
+      const old = +r.dataset.old;
+      const pct = old > price ? Math.round((1 - price / old) * 100) : 0;
+      const box = $("#pdp-price .price");
+      if (box) box.innerHTML = `<span class="price-now">${money(price)}</span>${old > price ? `<s class="price-was">${money(old)}</s><span class="price-save">Save ${money(old - price)} (${pct}%)</span>` : ""}`;
+      const sticky = $("#sticky-price");
+      if (sticky) sticky.textContent = money(price);
+      const note = $("#pack-note");
+      if (note) { note.hidden = !pack; note.textContent = pack ? `${pack.qty} tubes in ${pack.mixed ? "mixed colours" : "the colour you pick"}${pack.freeDelivery ? " · FREE delivery on your whole order" : ""}` : ""; }
     }
     if (e.target.name === "loc") {
       price = +e.target.dataset.price;
@@ -108,9 +126,10 @@
   function addToCart() {
     const color = selectedColor();
     const item = { ...product, price };
+    if (pack) Object.assign(item, { id: `${product.id}-${pack.id}`, baseId: product.id, name: `${product.name} — ${pack.label}`, packOf: pack.qty, freeShip: !!pack.freeDelivery });
     if (color) item.color = color;
     const sw = form.querySelector('input[name="color"]:checked');
-    if (sw && sw.dataset.cartImg) item.img = sw.dataset.cartImg; // cart shows the chosen colour
+    if (sw && sw.dataset.cartImg && !(pack && pack.mixed)) item.img = sw.dataset.cartImg; // cart shows the chosen colour
     Cart.add(item, qty());
     bump();
   }

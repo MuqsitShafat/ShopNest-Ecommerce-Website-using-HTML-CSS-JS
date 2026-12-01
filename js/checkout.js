@@ -115,7 +115,7 @@
   // COD: delivery fee below the free-delivery line + flat COD fee. Online: FREE delivery + no COD fee, any amount.
   function totals() {
     const subtotal = Cart.subtotal();
-    const codShipping = subtotal === 0 || subtotal >= RULES.free ? 0 : RULES.ship;
+    const codShipping = subtotal === 0 || subtotal >= RULES.free || Cart.freeShip() ? 0 : RULES.ship; // a free-delivery pack makes the whole order ship free
     const codCost = subtotal > 0 ? codShipping + RULES.cod : 0; // what Cash on Delivery adds on top of the items
     const online = payment === "online";
     const shipping = online ? 0 : codShipping;
@@ -136,7 +136,7 @@
     elCheckout.hidden = false;
     sticky.hidden = false;
     $("#item-count").textContent = `(${Cart.count()})`;
-    elLines.innerHTML = items.map((i) => lineHTML(i, { colorOptions: colorMap[i.id.replace(/-\d+$/, "")] || colorMap[i.id] })).join("") + (window.SN.upsellHTML ? window.SN.upsellHTML(3) : "");
+    elLines.innerHTML = items.map((i) => lineHTML(i, { colorOptions: i.packOf ? null : colorMap[i.id.replace(/-\d+$/, "")] || colorMap[i.id] })).join("") + (window.SN.upsellHTML ? window.SN.upsellHTML(3) : "");
     const t = totals();
     paintShip($("#checkout-ship"), t.subtotal);
     $("#summary-subtotal").textContent = money(t.subtotal);
