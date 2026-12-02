@@ -55,12 +55,32 @@
   window.SN.track && window.SN.track("ViewContent", { content_ids: [product.id], content_name: product.name, content_type: "product", value: price, currency: "PKR" });
 
   const partsBox = form.querySelector("[data-parts]");
+  // Packs where the customer picks a colour for each piece (e.g. Pearl Tasbih Pack of 3)
+  const packColors = $("#pack-colors");
+  const swatches = () => [...form.querySelectorAll('input[name="color"]')];
+  const packPicks = () => (packColors && !packColors.hidden ? [...packColors.querySelectorAll("select")] : []);
+  function renderPackColors() {
+    if (!packColors) return;
+    const show = !!(pack && !pack.mixed && pack.qty > 1 && swatches().length > 1);
+    const colorOpt = $("#color-opt");
+    if (colorOpt) colorOpt.hidden = !!(pack && pack.mixed) || show;
+    packColors.hidden = !show;
+    if (!show) { packColors.innerHTML = ""; return; }
+    const prev = packPicks().length ? [...packColors.querySelectorAll("select")].map((s) => s.value) : [];
+    const current = form.querySelector('input[name="color"]:checked')?.value;
+    const opts = swatches().map((r) => r.value);
+    packColors.innerHTML = `<p class="pack-colors-title">Choose a colour for each ${pack.slot.toLowerCase()}:</p>` + Array.from({ length: pack.qty }, (_, i) =>
+      `<label class="pack-color"><span>${pack.slot} ${i + 1}</span><select name="pack-color-${i + 1}">${opts.map((o) => `<option${o === (prev[i] || current) ? " selected" : ""}>${o}</option>`).join("")}</select></label>`).join("");
+  }
+  const swatchFor = (name) => swatches().find((r) => r.value === name);
   const selectedColor = () => {
     if (partsBox) {
       // e.g. "Vented Detangling Brush: Mint Green, Teardrop Detangling Brush: Pink, ..."
       return [...partsBox.querySelectorAll(".part-opt")].map((f) => `${f.dataset.partLabel}: ${f.querySelector("input:checked")?.value || ""}`).join(", ");
     }
     if (pack && pack.mixed) return pack.mixed; // packs ship in mixed colours
+    const picks = packPicks();
+    if (picks.length) return picks.map((s) => s.value).join(" + "); // a colour for each box, e.g. "Gold + Red"
     return form.querySelector('input[name="color"]:checked')?.value || null;
   };
   if (partsBox) partsBox.addEventListener("change", (e) => {
@@ -91,8 +111,8 @@
     if (e.target.name === "pack") {
       const r = e.target;
       pack = r.value ? { id: r.value, label: r.dataset.label, qty: +r.dataset.packQty, mixed: r.dataset.mixed || "", freeDelivery: r.hasAttribute("data-free-delivery") } : null;
-      const colorOpt = $("#color-opt");
-      if (colorOpt) colorOpt.hidden = !!(pack && pack.mixed); // no colour choice for a mixed pack
+      pack = pack && { ...pack, unit: r.dataset.unit || "pieces", slot: r.dataset.slot || "Piece" };
+      renderPackColors(); // mixed pack: no colour choice · pick-each pack: one colour per piece
       if (pack && pack.mixed) goTo(0);
       price = +r.dataset.price;
       const old = +r.dataset.old;
@@ -102,7 +122,11 @@
       const sticky = $("#sticky-price");
       if (sticky) sticky.textContent = money(price);
       const note = $("#pack-note");
-      if (note) { note.hidden = !pack; note.textContent = pack ? `${pack.qty} tubes in ${pack.mixed ? "mixed colours" : "the colour you pick"}${pack.freeDelivery ? " · FREE delivery on your whole order" : ""}` : ""; }
+      if (note) { note.hidden = !pack; note.textContent = pack ? `${pack.qty} ${pack.unit} in ${pack.mixed ? "mixed colours" : packPicks().length ? "the colours you choose below" : "the colour you pick"}${pack.freeDelivery ? " · FREE delivery on your whole order" : ""}` : ""; }
+    }
+    if (e.target.name.startsWith("pack-color-")) {
+      const sw = swatchFor(e.target.value);
+      if (sw && sw.dataset.img !== undefined) goTo(+sw.dataset.img); // show the colour just picked
     }
     if (e.target.name === "loc") {
       price = +e.target.dataset.price;
@@ -128,7 +152,8 @@
     const item = { ...product, price };
     if (pack) Object.assign(item, { id: `${product.id}-${pack.id}`, baseId: product.id, name: `${product.name} — ${pack.label}`, packOf: pack.qty, freeShip: !!pack.freeDelivery });
     if (color) item.color = color;
-    const sw = form.querySelector('input[name="color"]:checked');
+    const firstPick = packPicks()[0];
+    const sw = firstPick ? swatchFor(firstPick.value) : form.querySelector('input[name="color"]:checked');
     if (sw && sw.dataset.cartImg && !(pack && pack.mixed)) item.img = sw.dataset.cartImg; // cart shows the chosen colour
     Cart.add(item, qty());
     bump();

@@ -6,7 +6,10 @@
 module.exports = {
   // Public URL of the live site, no trailing slash (e.g. "https://shopnest.pk").
   // Used for canonical links, sitemap and WhatsApp/Facebook link previews.
-  siteUrl: "https://theshopnest.xyz",
+  // Must be the address that really serves the pages: theshopnest.xyz (no www) only forwards to the www homepage.
+  siteUrl: "https://www.theshopnest.xyz",
+  // Google Search Console → Add property → URL prefix → HTML tag: paste only the content="…" value here, then rebuild.
+  googleSiteVerification: "",
   metaPixelId: "1384881198048721",
   metaDomainVerification: "6ellnozrxdtwd1zyn09xvklq9kheg4",
   clarityId: "ze0lwm95l6", // Microsoft Clarity (public pages only, never the admin panel); empty string turns it off // Business Settings → Brand safety → Domains // Meta Pixel (Events Manager); empty string turns tracking off

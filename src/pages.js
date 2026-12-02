@@ -293,8 +293,8 @@ function productPage(p, products) {
   const packPicker = (p.packs || []).length
     ? `<fieldset class="opt opt-pack"><legend>Choose pack</legend><div class="seg seg-pack">
         <label><input type="radio" name="pack" value="" data-price="${p.price}" data-old="${p.oldPrice || 0}" checked><span>Single<small>${rs(p.price)}</small></span></label>
-        ${p.packs.map((k) => `<label><input type="radio" name="pack" value="${esc(k.id)}" data-price="${k.price}" data-old="${k.oldPrice || 0}" data-label="${esc(k.label)}" data-pack-qty="${k.qty}"${k.mixed ? ` data-mixed="${esc(k.mixed)}"` : ""}${k.freeDelivery ? " data-free-delivery" : ""}><span>${esc(k.label)}${k.mixed ? `<em class="pack-mixed">${k.qty} mixed colours</em>` : ""}<small>${rs(k.price)}${k.freeDelivery ? " · FREE delivery" : ""}</small></span></label>`).join("")}
-      </div><p class="opt-note" id="pack-note" hidden></p></fieldset>`
+        ${p.packs.map((k) => `<label><input type="radio" name="pack" value="${esc(k.id)}" data-price="${k.price}" data-old="${k.oldPrice || 0}" data-label="${esc(k.label)}" data-pack-qty="${k.qty}" data-unit="${esc(k.unit || "pieces")}" data-slot="${esc(k.slot || "Piece")}"${k.mixed ? ` data-mixed="${esc(k.mixed)}"` : ""}${k.freeDelivery ? " data-free-delivery" : ""}><span>${esc(k.label)}${k.mixed ? `<em class="pack-mixed">${k.qty} mixed colours</em>` : ""}<small>${rs(k.price)}${k.freeDelivery ? " · FREE delivery" : k.qty * p.price > k.price ? ` · Save ${rs(k.qty * p.price - k.price)}` : ""}</small></span></label>`).join("")}
+      </div><p class="opt-note" id="pack-note" hidden></p><div class="pack-colors" id="pack-colors" hidden></div></fieldset>`
     : "";
   const locPicker = p.locationPricing
     ? `<fieldset class="opt"><legend>Delivery city</legend><div class="seg">

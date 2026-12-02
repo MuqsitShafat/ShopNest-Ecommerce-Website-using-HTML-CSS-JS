@@ -207,7 +207,8 @@ function head({ title, description, base, canonical, image, extraHead = "", noin
 <meta name="description" content="${esc(desc)}">
 ${canon ? `<link rel="canonical" href="${esc(canon)}">` : ""}
 <meta name="robots" content="${noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
-<meta name="theme-color" content="#53248e">
+${C.googleSiteVerification ? `<meta name="google-site-verification" content="${esc(C.googleSiteVerification)}">
+` : ""}<meta name="theme-color" content="#53248e">
 <meta name="geo.region" content="PK">
 <meta name="geo.placename" content="${esc(C.city)}, Pakistan">
 <meta property="og:locale" content="en_PK">

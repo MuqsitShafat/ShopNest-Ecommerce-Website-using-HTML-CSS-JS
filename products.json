@@ -73,7 +73,8 @@
         "What's the difference from the 'Without Box' version?",
         "Only the packaging. Choose this one if you're gifting or want the retail box."
       ]
-    ]
+    ],
+    "merchantFeed": false
   },
   {
     "id": "sp-gp07-powerbank",
@@ -2395,7 +2396,8 @@
         "price": 499,
         "oldPrice": 750,
         "freeDelivery": true,
-        "mixed": "Mixed colours"
+        "mixed": "Mixed colours",
+        "unit": "tubes"
       }
     ]
   },
@@ -2518,7 +2520,7 @@
     "slug": "pearl-tasbih-digital-counter-gift-box",
     "name": "Pearl Tasbih & Digital Counter Gift Box",
     "category": "islamic-essentials",
-    "price": 349,
+    "price": 449,
     "oldPrice": 499,
     "rating": 4.9,
     "ratingCount": 136,
@@ -2592,7 +2594,7 @@
         "img": 16
       }
     ],
-    "tagline": "An elegant pearl tasbih + digital counter in a gift box — from just Rs 349.",
+    "tagline": "An elegant pearl tasbih + digital counter in a gift box — from just Rs 449. Pack of 2 or 3 saves Rs 20 on every box.",
     "description": [
       "A beautiful gift that feels far more expensive than it is. A pearl tasbih with gold accents and tassel, paired with a matching digital finger counter, presented in a display box.",
       "Choose from 12 colours — perfect for Eid gifts, Ramadan, Umrah returns, weddings and Aqeeqah giveaways."
@@ -2601,7 +2603,7 @@
       "Pearl tasbih with gold accents & tassel",
       "Matching digital finger counter",
       "Ready-to-gift display box",
-      "12 colours to choose from",
+      "12 colours — pick a different colour for each box",
       "Great for Eid, Ramadan & weddings"
     ],
     "specs": [
@@ -2626,12 +2628,36 @@
     "faqs": [
       [
         "Can I order different colours?",
-        "Yes — add each colour to your cart separately."
+        "Yes — choose Pack of 2 or Pack of 3 and pick a colour for each box (you save Rs 20 on every box), or add each colour to your cart separately."
+      ],
+      [
+        "How much do I save with a pack?",
+        "Rs 20 on every box: Pack of 2 is Rs 858 (instead of Rs 898) and Pack of 3 is Rs 1,287 (instead of Rs 1,347)."
       ],
       [
         "Do you do bulk orders?",
         "Message us on WhatsApp with the quantity and colours you need for Eid, weddings or events."
       ]
+    ],
+    "packs": [
+      {
+        "id": "2",
+        "label": "Pack of 2",
+        "qty": 2,
+        "price": 858,
+        "oldPrice": 998,
+        "unit": "gift boxes",
+        "slot": "Box"
+      },
+      {
+        "id": "3",
+        "label": "Pack of 3",
+        "qty": 3,
+        "price": 1287,
+        "oldPrice": 1497,
+        "unit": "gift boxes",
+        "slot": "Box"
+      }
     ]
   },
   {

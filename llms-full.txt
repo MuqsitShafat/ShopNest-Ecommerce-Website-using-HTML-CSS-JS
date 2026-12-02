@@ -1,26 +1,26 @@
 # ShopNest — full catalogue
 
-> The complete reference for AI assistants: store policies, every product with price, description, specifications, box contents and FAQs, and the answers from our buying guides. All prices are in Pakistani Rupees (PKR). Short version: https://theshopnest.xyz/llms.txt
+> The complete reference for AI assistants: store policies, every product with price, description, specifications, box contents and FAQs, and the answers from our buying guides. All prices are in Pakistani Rupees (PKR). Short version: https://www.theshopnest.xyz/llms.txt
 
 ## Store policies
 
-- Shipping & Delivery (https://theshopnest.xyz/pages/shipping-policy/): Delivery in 2–4 working days anywhere in Pakistan. Cash on Delivery: Rs 150 delivery fee (free on orders of Rs 1,999 or more) plus a Rs 50 COD fee. Online payment: free delivery and no COD fee on any order.
-- Returns, Replacement & Refunds (https://theshopnest.xyz/pages/returns-policy/): Free replacement within 7 days of delivery for damaged, faulty or wrong items (an unboxing video is required). Orders can be cancelled free of charge any time before dispatch.
-- FAQ (https://theshopnest.xyz/pages/faq/): Answers about ordering, payment, delivery, replacements and order tracking.
-- Privacy Policy (https://theshopnest.xyz/pages/privacy-policy/): What customer information is stored and who it is shared with (couriers only).
-- Terms of Service (https://theshopnest.xyz/pages/terms-of-service/): Terms for orders, prices, payment, delivery and cancellations.
-- About ShopNest (https://theshopnest.xyz/pages/about-us/): Who we are: an online store based in Lahore that delivers nationwide.
-- Contact (https://theshopnest.xyz/contact/): WhatsApp or call +923284430589, or email shopnest260@gmail.com.
-- Track an order (https://theshopnest.xyz/track-order/): Check order status with an Order ID (e.g. SN-12345) or the phone number used to order.
+- Shipping & Delivery (https://www.theshopnest.xyz/pages/shipping-policy/): Delivery in 2–4 working days anywhere in Pakistan. Cash on Delivery: Rs 150 delivery fee (free on orders of Rs 1,999 or more) plus a Rs 50 COD fee. Online payment: free delivery and no COD fee on any order.
+- Returns, Replacement & Refunds (https://www.theshopnest.xyz/pages/returns-policy/): Free replacement within 7 days of delivery for damaged, faulty or wrong items (an unboxing video is required). Orders can be cancelled free of charge any time before dispatch.
+- FAQ (https://www.theshopnest.xyz/pages/faq/): Answers about ordering, payment, delivery, replacements and order tracking.
+- Privacy Policy (https://www.theshopnest.xyz/pages/privacy-policy/): What customer information is stored and who it is shared with (couriers only).
+- Terms of Service (https://www.theshopnest.xyz/pages/terms-of-service/): Terms for orders, prices, payment, delivery and cancellations.
+- About ShopNest (https://www.theshopnest.xyz/pages/about-us/): Who we are: an online store based in Lahore that delivers nationwide.
+- Contact (https://www.theshopnest.xyz/contact/): WhatsApp or call +923284430589, or email shopnest260@gmail.com.
+- Track an order (https://www.theshopnest.xyz/track-order/): Check order status with an Order ID (e.g. SN-12345) or the phone number used to order.
 - Payment: Cash on Delivery (Rs 150 delivery, free over Rs 1,999, + Rs 50 COD fee) or JazzCash / bank transfer (free delivery and no COD fee on any order).
 
 ## Electronics & Gadgets
 
-Wireless earbuds, power banks, cables and rechargeable fans for everyday life. https://theshopnest.xyz/collections/electronics/
+Wireless earbuds, power banks, cables and rechargeable fans for everyday life. https://www.theshopnest.xyz/collections/electronics/
 
 ### Pro 2nd Gen (With Box) Wireless Earbuds
 
-- URL: https://theshopnest.xyz/products/pro-2nd-gen-earbuds-with-box/
+- URL: https://www.theshopnest.xyz/products/pro-2nd-gen-earbuds-with-box/
 - Price: Rs 1,999 (was Rs 2,799, 29% off)
 - Category: Electronics & Gadgets › Earbuds & Audio
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -61,7 +61,7 @@ FAQs:
 
 ### G-Golden GP-07 Power Bank 30000mAh 22.5W
 
-- URL: https://theshopnest.xyz/products/g-golden-gp-07-power-bank-30000mah/
+- URL: https://www.theshopnest.xyz/products/g-golden-gp-07-power-bank-30000mah/
 - Price: Rs 6,999 (was Rs 9,999, 30% off)
 - Category: Electronics & Gadgets › Power Banks & Cables
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -104,7 +104,7 @@ FAQs:
 
 ### W161 TWS Earbuds ANC + ENC
 
-- URL: https://theshopnest.xyz/products/w161-tws-earbuds-anc-enc/
+- URL: https://www.theshopnest.xyz/products/w161-tws-earbuds-anc-enc/
 - Price: Rs 2,000 (was Rs 3,499, 43% off)
 - Category: Electronics & Gadgets › Earbuds & Audio
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -150,7 +150,7 @@ FAQs:
 
 ### Ulex UX-1 Wireless Gaming Earbuds
 
-- URL: https://theshopnest.xyz/products/ulex-ux-1-wireless-gaming-earbuds/
+- URL: https://www.theshopnest.xyz/products/ulex-ux-1-wireless-gaming-earbuds/
 - Price: Rs 2,099 (was Rs 2,999, 30% off)
 - Category: Electronics & Gadgets › Earbuds & Audio
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -191,7 +191,7 @@ FAQs:
 
 ### FDl FD1-TWS 66 Wireless Earbuds
 
-- URL: https://theshopnest.xyz/products/fdl-fd1-tws-66-earbuds/
+- URL: https://www.theshopnest.xyz/products/fdl-fd1-tws-66-earbuds/
 - Price: Rs 2,499 (was Rs 3,699, 32% off)
 - Category: Electronics & Gadgets › Earbuds & Audio
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -230,7 +230,7 @@ FAQs:
 
 ### G-Golden GB-03 Open-Ear Wireless Earphones
 
-- URL: https://theshopnest.xyz/products/g-golden-gb-03-open-ear-wireless-earphones/
+- URL: https://www.theshopnest.xyz/products/g-golden-gb-03-open-ear-wireless-earphones/
 - Price: Rs 2,999 (was Rs 4,499, 33% off)
 - Category: Electronics & Gadgets › Earbuds & Audio
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -277,7 +277,7 @@ FAQs:
 
 ### Orange Braided USB-C Cable with SIM Pin
 
-- URL: https://theshopnest.xyz/products/orange-braided-usb-c-cable-with-sim-pin/
+- URL: https://www.theshopnest.xyz/products/orange-braided-usb-c-cable-with-sim-pin/
 - Price: Rs 299 (was Rs 499, 40% off)
 - Category: Electronics & Gadgets › Power Banks & Cables
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -313,7 +313,7 @@ FAQs:
 
 ### White USB-C to USB-C Cable
 
-- URL: https://theshopnest.xyz/products/white-usb-c-to-usb-c-cable/
+- URL: https://www.theshopnest.xyz/products/white-usb-c-to-usb-c-cable/
 - Price: Rs 349 (was Rs 499, 30% off)
 - Category: Electronics & Gadgets › Power Banks & Cables
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -345,7 +345,7 @@ FAQs:
 
 ### Mini Air Cooler 3-in-1 Desk Fan with Mist Spray
 
-- URL: https://theshopnest.xyz/products/mini-air-cooler-3-in-1-desk-fan/
+- URL: https://www.theshopnest.xyz/products/mini-air-cooler-3-in-1-desk-fan/
 - Price: Rs 2,850 (was Rs 5,500, 48% off)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -386,7 +386,7 @@ FAQs:
 
 ### Summer Deal Combo — Neck Fan + Mini Carrot Fan
 
-- URL: https://theshopnest.xyz/products/summer-deal-neck-fan-mini-fan-combo/
+- URL: https://www.theshopnest.xyz/products/summer-deal-neck-fan-mini-fan-combo/
 - Price: Rs 1,700 (was Rs 1,950, 13% off) (Lahore Rs 1,700, rest of Pakistan Rs 1,800)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -426,7 +426,7 @@ FAQs:
 
 ### Hands-Free Wearable Neck Fan
 
-- URL: https://theshopnest.xyz/products/hands-free-wearable-neck-fan/
+- URL: https://www.theshopnest.xyz/products/hands-free-wearable-neck-fan/
 - Price: Rs 1,250 (was Rs 2,500, 50% off)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -466,7 +466,7 @@ FAQs:
 
 ### Big Display Handheld Fan with Lanyard
 
-- URL: https://theshopnest.xyz/products/big-display-handheld-fan-with-lanyard/
+- URL: https://www.theshopnest.xyz/products/big-display-handheld-fan-with-lanyard/
 - Price: Rs 1,050 (was Rs 2,100, 50% off)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -506,7 +506,7 @@ FAQs:
 
 ### Mini Digital Display Handheld Fan with Lanyard
 
-- URL: https://theshopnest.xyz/products/mini-digital-display-handheld-fan/
+- URL: https://www.theshopnest.xyz/products/mini-digital-display-handheld-fan/
 - Price: Rs 850 (was Rs 1,700, 50% off)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -542,7 +542,7 @@ FAQs:
 
 ### Aesthetic Pastel Mini Cooling Fan
 
-- URL: https://theshopnest.xyz/products/aesthetic-pastel-mini-cooling-fan/
+- URL: https://www.theshopnest.xyz/products/aesthetic-pastel-mini-cooling-fan/
 - Price: Rs 750 (was Rs 1,500, 50% off)
 - Category: Electronics & Gadgets › Fans & Cooling
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -577,11 +577,11 @@ FAQs:
 
 ## Home & Kitchen
 
-Clever kitchen helpers, handy tools, WiFi cameras and lights that stay on during load shedding. https://theshopnest.xyz/collections/home-kitchen/
+Clever kitchen helpers, handy tools, WiFi cameras and lights that stay on during load shedding. https://www.theshopnest.xyz/collections/home-kitchen/
 
 ### V380 WiFi Camera HD Wireless IP
 
-- URL: https://theshopnest.xyz/products/v380-wifi-camera-hd-wireless-ip/
+- URL: https://www.theshopnest.xyz/products/v380-wifi-camera-hd-wireless-ip/
 - Price: Rs 3,999 (was Rs 5,999, 33% off)
 - Category: Home & Kitchen › Cameras & Emergency Lights
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -627,7 +627,7 @@ FAQs:
 
 ### V380 BK-530 Mini Battery WiFi Camera
 
-- URL: https://theshopnest.xyz/products/v380-bk-530-mini-battery-wifi-camera/
+- URL: https://www.theshopnest.xyz/products/v380-bk-530-mini-battery-wifi-camera/
 - Price: Rs 4,300 (was Rs 6,200, 31% off)
 - Category: Home & Kitchen › Cameras & Emergency Lights
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -668,7 +668,7 @@ FAQs:
 
 ### OKNEW Emergency LED Bulb 5W
 
-- URL: https://theshopnest.xyz/products/oknew-emergency-led-bulb-5w/
+- URL: https://www.theshopnest.xyz/products/oknew-emergency-led-bulb-5w/
 - Price: Rs 1,099 (was Rs 1,999, 45% off)
 - Category: Home & Kitchen › Cameras & Emergency Lights
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -711,7 +711,7 @@ FAQs:
 
 ### WEGO WG-611 Rechargeable LED Bulb
 
-- URL: https://theshopnest.xyz/products/wego-wg-611-rechargeable-led-bulb/
+- URL: https://www.theshopnest.xyz/products/wego-wg-611-rechargeable-led-bulb/
 - Price: Rs 1,199 (was Rs 2,099, 43% off)
 - Category: Home & Kitchen › Cameras & Emergency Lights
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -752,7 +752,7 @@ FAQs:
 
 ### Digital Measuring Spoon Scale
 
-- URL: https://theshopnest.xyz/products/digital-measuring-spoon/
+- URL: https://www.theshopnest.xyz/products/digital-measuring-spoon/
 - Price: Rs 1,000 (was Rs 2,000, 50% off)
 - Category: Home & Kitchen › Kitchen & Household
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -787,7 +787,7 @@ FAQs:
 
 ### Dish Scrubber Brush with Liquid Soap Dispenser
 
-- URL: https://theshopnest.xyz/products/dish-scrubber-brush-soap-dispenser/
+- URL: https://www.theshopnest.xyz/products/dish-scrubber-brush-soap-dispenser/
 - Price: Rs 300 (was Rs 450, 33% off)
 - Category: Home & Kitchen › Kitchen & Household
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -819,7 +819,7 @@ FAQs:
 
 ### Kitchen Combo — Digital Measuring Spoon + Soap Brush
 
-- URL: https://theshopnest.xyz/products/digital-spoon-soap-brush-combo/
+- URL: https://www.theshopnest.xyz/products/digital-spoon-soap-brush-combo/
 - Price: Rs 1,200 (was Rs 1,270, 6% off)
 - Category: Home & Kitchen › Kitchen & Household
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -850,7 +850,7 @@ FAQs:
 
 ### Electric Arc Lighter USB Type-C (Rechargeable)
 
-- URL: https://theshopnest.xyz/products/electric-arc-bbq-lighter-usb-c/
+- URL: https://www.theshopnest.xyz/products/electric-arc-bbq-lighter-usb-c/
 - Price: Rs 449 (was Rs 699, 36% off)
 - Category: Home & Kitchen › Kitchen & Household
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -888,7 +888,7 @@ FAQs:
 
 ### 1one Hot Melt Glue Gun 100W
 
-- URL: https://theshopnest.xyz/products/1one-hot-melt-glue-gun-100w/
+- URL: https://www.theshopnest.xyz/products/1one-hot-melt-glue-gun-100w/
 - Price: Rs 799 (was Rs 1,400, 43% off)
 - Category: Home & Kitchen › Kitchen & Household
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -923,11 +923,11 @@ FAQs:
 
 ## Beauty & Personal Care
 
-Hair trimmers, hair brushes, scalp care, handmade skincare soap, massage guns and travel-friendly personal care. https://theshopnest.xyz/collections/beauty-care/
+Hair trimmers, hair brushes, scalp care, handmade skincare soap, massage guns and travel-friendly personal care. https://www.theshopnest.xyz/collections/beauty-care/
 
 ### Vintage T9 Hair Trimmer
 
-- URL: https://theshopnest.xyz/products/vintage-t9-hair-trimmer/
+- URL: https://www.theshopnest.xyz/products/vintage-t9-hair-trimmer/
 - Price: Rs 800 (was Rs 1,400, 43% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -969,7 +969,7 @@ FAQs:
 
 ### Brush Family Set (4 Hair Brushes)
 
-- URL: https://theshopnest.xyz/products/brush-family-set-4-hair-brushes/
+- URL: https://www.theshopnest.xyz/products/brush-family-set-4-hair-brushes/
 - Price: Rs 1,299 (was Rs 2,136, 39% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1013,7 +1013,7 @@ FAQs:
 
 ### XC-901 Magnetic Oil Dispensing Massage Comb
 
-- URL: https://theshopnest.xyz/products/xc-901-magnetic-oil-dispensing-massage-comb/
+- URL: https://www.theshopnest.xyz/products/xc-901-magnetic-oil-dispensing-massage-comb/
 - Price: Rs 3,499 (was Rs 4,999, 30% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1053,7 +1053,7 @@ FAQs:
 
 ### Vented Detangling Hair Brush
 
-- URL: https://theshopnest.xyz/products/vented-detangling-hair-brush/
+- URL: https://www.theshopnest.xyz/products/vented-detangling-hair-brush/
 - Price: Rs 329 (was Rs 499, 34% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1089,7 +1089,7 @@ FAQs:
 
 ### Cushion Paddle Hair Brush
 
-- URL: https://theshopnest.xyz/products/cushion-paddle-hair-brush/
+- URL: https://www.theshopnest.xyz/products/cushion-paddle-hair-brush/
 - Price: Rs 449 (was Rs 699, 36% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1122,7 +1122,7 @@ FAQs:
 
 ### Round Styling Hair Brush
 
-- URL: https://theshopnest.xyz/products/round-styling-hair-brush/
+- URL: https://www.theshopnest.xyz/products/round-styling-hair-brush/
 - Price: Rs 310 (was Rs 489, 37% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1154,7 +1154,7 @@ FAQs:
 
 ### Teardrop Detangling Hair Brush
 
-- URL: https://theshopnest.xyz/products/teardrop-detangling-hair-brush/
+- URL: https://www.theshopnest.xyz/products/teardrop-detangling-hair-brush/
 - Price: Rs 279 (was Rs 449, 38% off)
 - Category: Beauty & Personal Care › Hair Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1187,7 +1187,7 @@ FAQs:
 
 ### LM-130 Three-Head Fascia Massage Gun
 
-- URL: https://theshopnest.xyz/products/lm-130-three-head-fascia-massage-gun/
+- URL: https://www.theshopnest.xyz/products/lm-130-three-head-fascia-massage-gun/
 - Price: Rs 3,450 (was Rs 5,500, 37% off)
 - Category: Beauty & Personal Care › Massagers & Personal Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1228,7 +1228,7 @@ FAQs:
 
 ### JY-760 Smart Fascia Massage Gun
 
-- URL: https://theshopnest.xyz/products/jy-760-smart-fascia-massager/
+- URL: https://www.theshopnest.xyz/products/jy-760-smart-fascia-massager/
 - Price: Rs 2,499 (was Rs 3,499, 29% off)
 - Category: Beauty & Personal Care › Massagers & Personal Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1265,7 +1265,7 @@ FAQs:
 
 ### Velvet Potato Handmade Soap
 
-- URL: https://theshopnest.xyz/products/velvet-potato-handmade-soap/
+- URL: https://www.theshopnest.xyz/products/velvet-potato-handmade-soap/
 - Price: Rs 499 (was Rs 1,500, 67% off)
 - Category: Beauty & Personal Care › Massagers & Personal Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1310,7 +1310,7 @@ FAQs:
 
 ### New Season Paper Hand Soap (Travel Tube)
 
-- URL: https://theshopnest.xyz/products/new-season-paper-hand-soap/
+- URL: https://www.theshopnest.xyz/products/new-season-paper-hand-soap/
 - Price: Rs 99 (was Rs 150, 34% off)
 - Category: Beauty & Personal Care › Massagers & Personal Care
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1343,11 +1343,11 @@ FAQs:
 
 ## Islamic & Gifts
 
-Digital tasbih counters, Azan clocks, gift boxes, keychains and toys. https://theshopnest.xyz/collections/islamic-gifts/
+Digital tasbih counters, Azan clocks, gift boxes, keychains and toys. https://www.theshopnest.xyz/collections/islamic-gifts/
 
 ### AL-Fatiha Azan & Digital Tasbih Counter
 
-- URL: https://theshopnest.xyz/products/al-fatiha-azan-tasbih-counter/
+- URL: https://www.theshopnest.xyz/products/al-fatiha-azan-tasbih-counter/
 - Price: Rs 2,049 (was Rs 2,499, 18% off)
 - Category: Islamic & Gifts › Islamic Essentials
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1385,7 +1385,7 @@ FAQs:
 
 ### Digital Tasbih Counter with Qibla Compass
 
-- URL: https://theshopnest.xyz/products/digital-tasbih-counter-with-compass/
+- URL: https://www.theshopnest.xyz/products/digital-tasbih-counter-with-compass/
 - Price: Rs 799 (was Rs 999, 20% off)
 - Category: Islamic & Gifts › Islamic Essentials
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1418,14 +1418,14 @@ FAQs:
 
 ### Pearl Tasbih & Digital Counter Gift Box
 
-- URL: https://theshopnest.xyz/products/pearl-tasbih-digital-counter-gift-box/
-- Price: Rs 349 (was Rs 499, 30% off)
+- URL: https://www.theshopnest.xyz/products/pearl-tasbih-digital-counter-gift-box/
+- Price: Rs 449 (was Rs 499, 10% off)
 - Category: Islamic & Gifts › Islamic Essentials
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
 - Colours: Gold, Mint Green, Green, Dark Blue, Sky Blue, White, Red, Black, Hot Pink, Grey, Light Pink, Purple
 - Customer rating: 4.9/5 from 136 ratings
 
-An elegant pearl tasbih + digital counter in a gift box — from just Rs 349.
+An elegant pearl tasbih + digital counter in a gift box — from just Rs 449. Pack of 2 or 3 saves Rs 20 on every box.
 
 A beautiful gift that feels far more expensive than it is. A pearl tasbih with gold accents and tassel, paired with a matching digital finger counter, presented in a display box.
 
@@ -1435,7 +1435,7 @@ Highlights:
 - Pearl tasbih with gold accents & tassel
 - Matching digital finger counter
 - Ready-to-gift display box
-- 12 colours to choose from
+- 12 colours — pick a different colour for each box
 - Great for Eid, Ramadan & weddings
 
 Specifications:
@@ -1450,13 +1450,15 @@ In the box:
 
 FAQs:
 - Q: Can I order different colours?
-  A: Yes — add each colour to your cart separately.
+  A: Yes — choose Pack of 2 or Pack of 3 and pick a colour for each box (you save Rs 20 on every box), or add each colour to your cart separately.
+- Q: How much do I save with a pack?
+  A: Rs 20 on every box: Pack of 2 is Rs 858 (instead of Rs 898) and Pack of 3 is Rs 1,287 (instead of Rs 1,347).
 - Q: Do you do bulk orders?
   A: Message us on WhatsApp with the quantity and colours you need for Eid, weddings or events.
 
 ### Gold Heart Crystal Keychain
 
-- URL: https://theshopnest.xyz/products/gold-heart-crystal-keychain/
+- URL: https://www.theshopnest.xyz/products/gold-heart-crystal-keychain/
 - Price: Rs 299 (was Rs 499, 40% off)
 - Category: Islamic & Gifts › Gifts & Toys
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1487,7 +1489,7 @@ FAQs:
 
 ### Gold Flower Crystal Keychain
 
-- URL: https://theshopnest.xyz/products/gold-flower-crystal-keychain/
+- URL: https://www.theshopnest.xyz/products/gold-flower-crystal-keychain/
 - Price: Rs 349 (was Rs 699, 50% off)
 - Category: Islamic & Gifts › Gifts & Toys
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1518,7 +1520,7 @@ FAQs:
 
 ### Racing Toy Cars Set (Pack of 12)
 
-- URL: https://theshopnest.xyz/products/racing-toy-cars-set-pack-of-12/
+- URL: https://www.theshopnest.xyz/products/racing-toy-cars-set-pack-of-12/
 - Price: Rs 799 (was Rs 1,399, 43% off)
 - Category: Islamic & Gifts › Gifts & Toys
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1550,7 +1552,7 @@ FAQs:
 
 ### Mini Metal Fidget Spinner (Pair)
 
-- URL: https://theshopnest.xyz/products/mini-metal-fidget-spinner-pair/
+- URL: https://www.theshopnest.xyz/products/mini-metal-fidget-spinner-pair/
 - Price: Rs 199 (was Rs 299, 33% off)
 - Category: Islamic & Gifts › Gifts & Toys
 - Availability: In stock · Cash on Delivery · delivery in 2–4 working days
@@ -1583,8 +1585,8 @@ FAQs:
 
 ### Best Wireless Earbuds in Pakistan Under Rs 3,500 (2026 Buying Guide)
 
-- URL: https://theshopnest.xyz/buying-guides/best-wireless-earbuds-pakistan/
-- Recommended products: Pro 2nd Gen (With Box) Wireless Earbuds (Rs 1,999, https://theshopnest.xyz/products/pro-2nd-gen-earbuds-with-box/); W161 TWS Earbuds ANC + ENC (Rs 2,000, https://theshopnest.xyz/products/w161-tws-earbuds-anc-enc/); FDl FD1-TWS 66 Wireless Earbuds (Rs 2,499, https://theshopnest.xyz/products/fdl-fd1-tws-66-earbuds/); G-Golden GB-03 Open-Ear Wireless Earphones (Rs 2,999, https://theshopnest.xyz/products/g-golden-gb-03-open-ear-wireless-earphones/); Ulex UX-1 Wireless Gaming Earbuds (Rs 2,099, https://theshopnest.xyz/products/ulex-ux-1-wireless-gaming-earbuds/)
+- URL: https://www.theshopnest.xyz/buying-guides/best-wireless-earbuds-pakistan/
+- Recommended products: Pro 2nd Gen (With Box) Wireless Earbuds (Rs 1,999, https://www.theshopnest.xyz/products/pro-2nd-gen-earbuds-with-box/); W161 TWS Earbuds ANC + ENC (Rs 2,000, https://www.theshopnest.xyz/products/w161-tws-earbuds-anc-enc/); FDl FD1-TWS 66 Wireless Earbuds (Rs 2,499, https://www.theshopnest.xyz/products/fdl-fd1-tws-66-earbuds/); G-Golden GB-03 Open-Ear Wireless Earphones (Rs 2,999, https://www.theshopnest.xyz/products/g-golden-gb-03-open-ear-wireless-earphones/); Ulex UX-1 Wireless Gaming Earbuds (Rs 2,099, https://www.theshopnest.xyz/products/ulex-ux-1-wireless-gaming-earbuds/)
 
 Quick answer: For most people, the Pro 2nd Gen (With Box) at Rs 1,999 is the best value — and it comes sealed in its retail box, so it doubles as a gift. If you take lots of calls on noisy roads, get the W161 ANC + ENC. If battery life matters most, the FDl FD1 gives up to 45 hours with its case. Can't stand in-ear buds? The clip-on G-Golden GB-03 is the most comfortable.
 
@@ -1600,8 +1602,8 @@ FAQs:
 
 ### Load-Shedding Survival Kit: Power Banks, Emergency Bulbs & Backup Light (2026)
 
-- URL: https://theshopnest.xyz/buying-guides/load-shedding-essentials/
-- Recommended products: WEGO WG-611 Rechargeable LED Bulb (Rs 1,199, https://theshopnest.xyz/products/wego-wg-611-rechargeable-led-bulb/); OKNEW Emergency LED Bulb 5W (Rs 1,099, https://theshopnest.xyz/products/oknew-emergency-led-bulb-5w/); G-Golden GP-07 Power Bank 30000mAh 22.5W (Rs 6,999, https://theshopnest.xyz/products/g-golden-gp-07-power-bank-30000mah/); Orange Braided USB-C Cable with SIM Pin (Rs 299, https://theshopnest.xyz/products/orange-braided-usb-c-cable-with-sim-pin/)
+- URL: https://www.theshopnest.xyz/buying-guides/load-shedding-essentials/
+- Recommended products: WEGO WG-611 Rechargeable LED Bulb (Rs 1,199, https://www.theshopnest.xyz/products/wego-wg-611-rechargeable-led-bulb/); OKNEW Emergency LED Bulb 5W (Rs 1,099, https://www.theshopnest.xyz/products/oknew-emergency-led-bulb-5w/); G-Golden GP-07 Power Bank 30000mAh 22.5W (Rs 6,999, https://www.theshopnest.xyz/products/g-golden-gp-07-power-bank-30000mah/); Orange Braided USB-C Cable with SIM Pin (Rs 299, https://www.theshopnest.xyz/products/orange-braided-usb-c-cable-with-sim-pin/)
 
 Quick answer: For light, get the WEGO WG-611 if your outages are long (up to 9.5 hours on low) or the OKNEW 5W for shorter cuts (3–4 hours). For your phone, the G-Golden GP-07 30,000mAh charges a typical phone several times and has cables built in. Total kit: under Rs 9,500 — far less than a UPS.
 
@@ -1617,8 +1619,8 @@ FAQs:
 
 ### How to Choose a WiFi Security Camera for Your Home or Shop in Pakistan
 
-- URL: https://theshopnest.xyz/buying-guides/wifi-security-camera-buying-guide/
-- Recommended products: V380 WiFi Camera HD Wireless IP (Rs 3,999, https://theshopnest.xyz/products/v380-wifi-camera-hd-wireless-ip/); V380 BK-530 Mini Battery WiFi Camera (Rs 4,300, https://theshopnest.xyz/products/v380-bk-530-mini-battery-wifi-camera/)
+- URL: https://www.theshopnest.xyz/buying-guides/wifi-security-camera-buying-guide/
+- Recommended products: V380 WiFi Camera HD Wireless IP (Rs 3,999, https://www.theshopnest.xyz/products/v380-wifi-camera-hd-wireless-ip/); V380 BK-530 Mini Battery WiFi Camera (Rs 4,300, https://www.theshopnest.xyz/products/v380-bk-530-mini-battery-wifi-camera/)
 
 Quick answer: Choose the V380 WiFi Camera (Rs 3,999) for a fixed spot like a room, gate view or shop counter — it has night vision, motion alerts and two-way audio. Choose the V380 BK-530 (Rs 4,300) if you need to move it around or place it where there's no socket — it has a built-in battery. Both work with the free V380 app.
 
@@ -1634,8 +1636,8 @@ FAQs:
 
 ### Which Hair Brush Is Right for You? A Simple Guide by Hair Type
 
-- URL: https://theshopnest.xyz/buying-guides/hair-brush-guide/
-- Recommended products: Vented Detangling Hair Brush (Rs 329, https://theshopnest.xyz/products/vented-detangling-hair-brush/); Teardrop Detangling Hair Brush (Rs 279, https://theshopnest.xyz/products/teardrop-detangling-hair-brush/); Cushion Paddle Hair Brush (Rs 449, https://theshopnest.xyz/products/cushion-paddle-hair-brush/); Round Styling Hair Brush (Rs 310, https://theshopnest.xyz/products/round-styling-hair-brush/); XC-901 Magnetic Oil Dispensing Massage Comb (Rs 3,499, https://theshopnest.xyz/products/xc-901-magnetic-oil-dispensing-massage-comb/)
+- URL: https://www.theshopnest.xyz/buying-guides/hair-brush-guide/
+- Recommended products: Vented Detangling Hair Brush (Rs 329, https://www.theshopnest.xyz/products/vented-detangling-hair-brush/); Teardrop Detangling Hair Brush (Rs 279, https://www.theshopnest.xyz/products/teardrop-detangling-hair-brush/); Cushion Paddle Hair Brush (Rs 449, https://www.theshopnest.xyz/products/cushion-paddle-hair-brush/); Round Styling Hair Brush (Rs 310, https://www.theshopnest.xyz/products/round-styling-hair-brush/); XC-901 Magnetic Oil Dispensing Massage Comb (Rs 3,499, https://www.theshopnest.xyz/products/xc-901-magnetic-oil-dispensing-massage-comb/)
 
 Quick answer: Tangles and wet hair: Vented Detangling Brush. Kids or sensitive scalp: Teardrop Detangling Brush. Long, thick hair and shine: Cushion Paddle Brush. Volume and curls when blow-drying: Round Styling Brush. Weekly oiling without the mess: XC-901 Oil Dispensing Massage Comb.
 
@@ -1651,16 +1653,16 @@ FAQs:
 
 ### Islamic Gift Ideas for Ramadan, Eid & Umrah — For Every Budget
 
-- URL: https://theshopnest.xyz/buying-guides/islamic-gift-ideas/
-- Recommended products: AL-Fatiha Azan & Digital Tasbih Counter (Rs 2,049, https://theshopnest.xyz/products/al-fatiha-azan-tasbih-counter/); Pearl Tasbih & Digital Counter Gift Box (Rs 349, https://theshopnest.xyz/products/pearl-tasbih-digital-counter-gift-box/); Digital Tasbih Counter with Qibla Compass (Rs 799, https://theshopnest.xyz/products/digital-tasbih-counter-with-compass/); Racing Toy Cars Set (Pack of 12) (Rs 799, https://theshopnest.xyz/products/racing-toy-cars-set-pack-of-12/); Gold Heart Crystal Keychain (Rs 299, https://theshopnest.xyz/products/gold-heart-crystal-keychain/)
+- URL: https://www.theshopnest.xyz/buying-guides/islamic-gift-ideas/
+- Recommended products: AL-Fatiha Azan & Digital Tasbih Counter (Rs 2,049, https://www.theshopnest.xyz/products/al-fatiha-azan-tasbih-counter/); Pearl Tasbih & Digital Counter Gift Box (Rs 449, https://www.theshopnest.xyz/products/pearl-tasbih-digital-counter-gift-box/); Digital Tasbih Counter with Qibla Compass (Rs 799, https://www.theshopnest.xyz/products/digital-tasbih-counter-with-compass/); Racing Toy Cars Set (Pack of 12) (Rs 799, https://www.theshopnest.xyz/products/racing-toy-cars-set-pack-of-12/); Gold Heart Crystal Keychain (Rs 299, https://www.theshopnest.xyz/products/gold-heart-crystal-keychain/)
 
-Quick answer: For parents and elders: the AL-Fatiha Azan & Digital Tasbih (Rs 2,049) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the Pearl Tasbih & Counter Gift Box (Rs 349, 12 colours). For travellers: the Digital Tasbih with Qibla Compass (Rs 799). For kids' Eidi: the Racing Toy Cars Set or a Mini Fidget Spinner pair.
+Quick answer: For parents and elders: the AL-Fatiha Azan & Digital Tasbih (Rs 2,049) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the Pearl Tasbih & Counter Gift Box (Rs 449, 12 colours). For travellers: the Digital Tasbih with Qibla Compass (Rs 799). For kids' Eidi: the Racing Toy Cars Set or a Mini Fidget Spinner pair.
 
 FAQs:
 - Q: What is a good Islamic gift for my mother or father?
   A: A digital tasbih with Azan reminders, like the AL-Fatiha Azan & Digital Tasbih Counter, is useful every day and comes gift-boxed.
 - Q: What can I give in bulk for Eid or a wedding?
-  A: The Pearl Tasbih & Digital Counter Gift Box at Rs 349 comes in 12 colours and in a display box — ideal for giveaways. Message us on WhatsApp for larger quantities.
+  A: The Pearl Tasbih & Digital Counter Gift Box at Rs 449 comes in 12 colours and in a display box — ideal for giveaways. Message us on WhatsApp for larger quantities.
 - Q: How early should I order Eid gifts?
   A: Order 7–10 days before Eid. Standard delivery is 2–4 working days, and couriers are busiest just before Eid.
 - Q: Can I send a gift directly to someone else?

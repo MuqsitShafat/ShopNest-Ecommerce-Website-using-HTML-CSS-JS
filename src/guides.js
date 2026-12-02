@@ -212,11 +212,11 @@ module.exports = [
   title: "Islamic Gift Ideas for Ramadan, Eid & Umrah — For Every Budget",
   seoTitle: "Islamic Gift Ideas for Ramadan, Eid & Umrah",
   description: "Thoughtful Islamic gifts for parents, friends and kids: digital tasbih, Azan clocks, pearl tasbih gift boxes and Eidi ideas — from under Rs 500.",
-  excerpt: "Meaningful gifts for parents, friends and kids — from Rs 349 tasbih gift boxes to Azan reminders they'll use every day.",
+  excerpt: "Meaningful gifts for parents, friends and kids — from Rs 449 tasbih gift boxes to Azan reminders they'll use every day.",
   cover: "sp-azan-counter",
   readTime: 5,
   collections: ["islamic-gifts", "islamic-essentials", "gifts-toys"],
-  quickAnswer: "For parents and elders: the <b>AL-Fatiha Azan & Digital Tasbih</b> (Rs 2,049) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the <b>Pearl Tasbih & Counter Gift Box</b> (Rs 349, 12 colours). For travellers: the <b>Digital Tasbih with Qibla Compass</b> (Rs 799). For kids' Eidi: the <b>Racing Toy Cars Set</b> or a <b>Mini Fidget Spinner pair</b>.",
+  quickAnswer: "For parents and elders: the <b>AL-Fatiha Azan & Digital Tasbih</b> (Rs 2,049) — it plays the Azan and shows prayer times. For friends, colleagues and bulk giveaways: the <b>Pearl Tasbih & Counter Gift Box</b> (Rs 449, 12 colours). For travellers: the <b>Digital Tasbih with Qibla Compass</b> (Rs 799). For kids' Eidi: the <b>Racing Toy Cars Set</b> or a <b>Mini Fidget Spinner pair</b>.",
   picks: [
     ["sp-azan-counter", "Parents & elders"],
     ["sp-pearl-tasbih", "Friends · giveaways · weddings"],
@@ -231,7 +231,7 @@ module.exports = [
       <p>{{link:sp-azan-counter}} is a digital tasbih that also <b>plays the Azan at prayer times</b> and shows Athan timings for over 6,000 cities, plus Hijri and Gregorian dates. It arrives in a gift box — a present they'll reach for five times a day.</p>
       {{cards:sp-azan-counter}}`],
     ["For friends, colleagues and bulk Eid gifts", `
-      <p>At Rs 349, the {{link:sp-pearl-tasbih}} looks far more expensive than it is: a pearl tasbih with gold accents and a matching digital counter in a display box. With 12 colours you can match personalities — or order a mix for Eid gatherings, weddings and Aqeeqah giveaways. Need a larger quantity? <a href="{{wa}}">Message us on WhatsApp</a>.</p>
+      <p>At Rs 449, the {{link:sp-pearl-tasbih}} looks far more expensive than it is: a pearl tasbih with gold accents and a matching digital counter in a display box. With 12 colours you can match personalities — or order a mix for Eid gatherings, weddings and Aqeeqah giveaways (a Pack of 2 or 3 saves Rs 20 on every box, and you choose each box's colour). Need a larger quantity? <a href="{{wa}}">Message us on WhatsApp</a>.</p>
       {{cards:sp-pearl-tasbih}}`],
     ["For travellers and anyone going for Umrah", `
       <p>The {{link:sp-tasbih-compass}} counts dhikr on a clear LCD, has an LED light for night use, and a <b>built-in compass</b> to help find the Qibla in hotels and unfamiliar places.</p>
@@ -244,7 +244,7 @@ module.exports = [
   ],
   faqs: [
     ["What is a good Islamic gift for my mother or father?", "A digital tasbih with Azan reminders, like the AL-Fatiha Azan & Digital Tasbih Counter, is useful every day and comes gift-boxed."],
-    ["What can I give in bulk for Eid or a wedding?", "The Pearl Tasbih & Digital Counter Gift Box at Rs 349 comes in 12 colours and in a display box — ideal for giveaways. Message us on WhatsApp for larger quantities."],
+    ["What can I give in bulk for Eid or a wedding?", "The Pearl Tasbih & Digital Counter Gift Box at Rs 449 comes in 12 colours and in a display box — ideal for giveaways. Message us on WhatsApp for larger quantities."],
     ["How early should I order Eid gifts?", "Order 7–10 days before Eid. Standard delivery is 2–4 working days, and couriers are busiest just before Eid."],
     ["Can I send a gift directly to someone else?", "Yes — just enter their name, number and address at checkout, and mention it is a gift in the order notes."],
   ],

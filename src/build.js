@@ -151,6 +151,41 @@ ${urls.join("\n")}
 `);
 }
 
+/* ---- google-merchant-feed.xml: product feed for Google Merchant Center (free listings) ---- */
+if (SITE) {
+  const plain = (s) => String(s).replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  // merchantFeed: false keeps a product out of the feed (e.g. lookalike items Google Shopping may reject)
+  const feedItems = products.filter((p) => p.merchantFeed !== false).map((p) => {
+    const cat = catBySlug(p.category);
+    const parent = cat.parent || cat;
+    const brand = (p.specs.find(([k]) => k === "Brand") || [])[1];
+    const mpn = (p.specs.find(([k]) => k === "Model") || [])[1];
+    const ship = p.price >= C.freeShippingOver ? 0 : C.shippingFee;
+    return `    <item>
+      <g:id>${xml(p.id)}</g:id>
+      <g:title>${xml(p.name.slice(0, 150))}</g:title>
+      <g:description>${xml(plain([p.tagline, ...p.description].join(" ")).slice(0, 5000))}</g:description>
+      <g:link>${xml(u(productUrl(p)))}</g:link>
+      <g:image_link>${xml(img(p.images[0]))}</g:image_link>
+${p.images.slice(1, 11).map((i) => `      <g:additional_image_link>${xml(img(i))}</g:additional_image_link>\n`).join("")}      <g:availability>${p.soldOut ? "out_of_stock" : "in_stock"}</g:availability>
+      <g:price>${p.price}.00 PKR</g:price>
+      <g:condition>new</g:condition>
+${brand ? `      <g:brand>${xml(brand)}</g:brand>\n` : ""}${mpn ? `      <g:mpn>${xml(mpn)}</g:mpn>\n` : ""}${brand && mpn ? "" : "      <g:identifier_exists>no</g:identifier_exists>\n"}      <g:product_type>${xml(`${parent.name} > ${cat.name}`)}</g:product_type>
+      <g:shipping><g:country>PK</g:country><g:service>Standard</g:service><g:price>${ship}.00 PKR</g:price></g:shipping>
+    </item>`;
+  });
+  out("google-merchant-feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
+  <channel>
+    <title>${xml(C.name)}</title>
+    <link>${xml(u(""))}</link>
+    <description>${xml(C.tagline)}</description>
+${feedItems.join("\n")}
+  </channel>
+</rss>
+`);
+}
+
 /* ---- robots.txt ---- */
 const RULES = [
   "Allow: /",

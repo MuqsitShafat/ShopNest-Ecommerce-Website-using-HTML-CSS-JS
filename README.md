@@ -120,7 +120,7 @@ order tracker use, the admin is emailed via EmailJS, and customers can confirm o
 
 ## Domain
 
-`siteUrl` in `src/config.js` is `https://theshopnest.xyz`. It is used for canonical URLs, `sitemap.xml`,
+`siteUrl` in `src/config.js` is `https://www.theshopnest.xyz` (the bare domain only forwards to the www homepage). It is used for canonical URLs, `sitemap.xml`,
 `llms.txt` and image previews when links are shared on WhatsApp/Facebook. If the domain ever changes,
-update it there and rebuild. After going live, submit `https://theshopnest.xyz/sitemap.xml` in
+update it there and rebuild. After going live, submit `https://www.theshopnest.xyz/sitemap.xml` in
 Google Search Console and Bing Webmaster Tools.
