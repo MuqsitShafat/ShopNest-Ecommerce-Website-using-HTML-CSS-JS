@@ -57,7 +57,7 @@
   const partsBox = form.querySelector("[data-parts]");
   // Packs where the customer picks a colour for each piece (e.g. Pearl Tasbih Pack of 3)
   const packColors = $("#pack-colors");
-  const swatches = () => [...form.querySelectorAll('input[name="color"]')];
+  const swatches = () => [...form.querySelectorAll('input[name="color"]:not(:disabled)')];
   const packPicks = () => (packColors && !packColors.hidden ? [...packColors.querySelectorAll("select")] : []);
   function renderPackColors() {
     if (!packColors) return;

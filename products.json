@@ -1767,10 +1767,9 @@
     "ratingCount": 64,
     "images": [
       "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb.jpg",
-      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (1).jpg",
-      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (2).jpg",
-      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (3).jpg",
-      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (4).jpg"
+      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (4).jpg",
+      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (5).jpg",
+      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (6).jpg"
     ],
     "tagline": "Oil your roots, massage your scalp — in one mess-free step.",
     "description": [
@@ -1805,6 +1804,10 @@
       [
         "Bristles",
         "72"
+      ],
+      [
+        "Colours",
+        "Aurora Red, Glacier White, Aesthetic Purple"
       ]
     ],
     "inBox": [
@@ -1820,6 +1823,20 @@
         "Is it easy to clean?",
         "Yes — empty the oil and wipe the bristles. It's splashproof."
       ]
+    ],
+    "colors": [
+      {
+        "name": "Aurora Red",
+        "img": 2
+      },
+      {
+        "name": "Glacier White",
+        "img": 1
+      },
+      {
+        "name": "Aesthetic Purple",
+        "img": 3
+      }
     ]
   },
   {
@@ -2058,7 +2075,8 @@
       },
       {
         "name": "Pink",
-        "img": 3
+        "img": 3,
+        "soldOut": true
       },
       {
         "name": "Peach",

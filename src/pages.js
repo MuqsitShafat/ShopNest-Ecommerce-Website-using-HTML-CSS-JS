@@ -246,7 +246,8 @@ function productPage(p, products) {
   const imgs = p.images.map(encPath);
   const colors = p.colors || [];
   const hasChoice = colors.length > 1;
-  const firstColor = colors[0];
+  const firstColor = colors.find((c) => !c.soldOut) || colors[0]; // first colour in stock
+  const outColors = colors.filter((c) => c.soldOut);
   const freeShip = p.price >= C.freeShippingOver;
   const waText = `Hi ShopNest! I want to order:\n${p.name}${firstColor || (p.parts || []).length ? " ({colour})" : ""}\nPrice: ${rs(p.price)}\nLink: ${absUrl(productUrl(p))}`;
 
@@ -265,20 +266,20 @@ function productPage(p, products) {
     ? `<div class="parts-picker" data-parts>
       ${p.parts.map((part, pi) => {
         const item = products.find((x) => x.id === part.id);
-        const opts = (item.colors || []).map((c) => ({ name: c.name, img: item.images[c.img !== undefined ? c.img : 0] }));
-        const def = opts.some((o) => o.name === part.default) ? part.default : opts[0].name;
+        const opts = (item.colors || []).map((c) => ({ name: c.name, img: item.images[c.img !== undefined ? c.img : 0], soldOut: !!c.soldOut }));
+        const def = opts.some((o) => o.name === part.default && !o.soldOut) ? part.default : (opts.find((o) => !o.soldOut) || opts[0]).name;
         return `<fieldset class="part-opt" data-part-label="${esc(part.label)}">
           <legend><span class="part-num">${pi + 1}</span>${esc(part.label)}: <b class="part-chosen">${esc(def)}</b></legend>
-          <div class="part-tiles">${opts.map((o) => `<label class="part-tile" title="${esc(o.name)}">
-            <input type="radio" name="part-${pi}" value="${esc(o.name)}" data-img="${esc(base + encPath(thumb(o.img)))}" ${o.name === def ? "checked" : ""}>
+          <div class="part-tiles">${opts.map((o) => `<label class="part-tile${o.soldOut ? " is-out" : ""}" title="${esc(o.name)}${o.soldOut ? " — out of stock" : ""}">
+            <input type="radio" name="part-${pi}" value="${esc(o.name)}" data-img="${esc(base + encPath(thumb(o.img)))}" ${o.name === def ? "checked" : ""}${o.soldOut ? " disabled" : ""}>
             <span class="part-img"><img src="${base}${encPath(thumb(o.img))}" alt="${esc(part.label)} in ${esc(o.name)}" loading="lazy" width="96" height="128"></span>
-            <span class="part-name"><i style="background:${COLOR_HEX[o.name] || "#ccc"}"></i>${esc(o.name)}</span>
+            <span class="part-name"><i style="background:${COLOR_HEX[o.name] || "#ccc"}"></i>${esc(o.name)}${o.soldOut ? " · Out of stock" : ""}</span>
           </label>`).join("")}</div>
         </fieldset>`;
       }).join("")}
       <div class="set-preview" aria-live="polite"><span class="set-preview-label">Your set</span><div class="set-preview-row">${p.parts.map((part, pi) => {
         const item = products.find((x) => x.id === part.id);
-        const c = (item.colors || []).find((x) => x.name === part.default) || item.colors[0];
+        const c = (item.colors || []).find((x) => x.name === part.default && !x.soldOut) || (item.colors || []).find((x) => !x.soldOut) || item.colors[0];
         return `<img data-preview="${pi}" src="${base}${encPath(thumb(item.images[c.img !== undefined ? c.img : 0]))}" alt="" width="96" height="128">`;
       }).join("")}</div></div>
     </div>`
@@ -286,8 +287,8 @@ function productPage(p, products) {
   const colorPicker = hasChoice
     ? `<fieldset class="opt" id="color-opt"><legend>${esc(p.colorLabel || "Colour")}: <b id="color-name">${esc(firstColor.name)}</b></legend>
       <div class="swatches">${colors
-        .map((c, i) => `<label class="swatch" title="${esc(c.name)}"><input type="radio" name="color" value="${esc(c.name)}" ${i ? "" : "checked"} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span style="--sw:${COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`)
-        .join("")}</div></fieldset>`
+        .map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="color" value="${esc(c.name)}" ${c === firstColor ? "checked" : ""}${c.soldOut ? " disabled" : ""} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span style="--sw:${COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`)
+        .join("")}</div>${outColors.length ? `<p class="opt-note">${esc(outColors.map((c) => c.name).join(", "))}: out of stock</p>` : ""}</fieldset>`
     : "";
   // Multi-packs (e.g. Paper Soap "Pack of 5"): pick one; a pack can carry FREE delivery for the whole order
   const packPicker = (p.packs || []).length

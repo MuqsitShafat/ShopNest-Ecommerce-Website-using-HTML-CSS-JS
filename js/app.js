@@ -273,18 +273,19 @@
     closeOptions();
     qvLastFocus = document.activeElement;
     const colors = data.colors || [];
+    const first = colors.find((c) => !c.soldOut) || colors[0]; // first colour in stock
     const images = data.images && data.images.length ? data.images : [data.img];
     const pct = data.oldPrice > data.price ? Math.round((1 - data.price / data.oldPrice) * 100) : 0;
     const wrap = document.createElement("div");
     wrap.className = "qv-backdrop";
     wrap.innerHTML = `<div class="qv" role="dialog" aria-modal="true" aria-labelledby="qv-title">
       <button class="icon-btn qv-close" aria-label="Close"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-      <div class="qv-media"><img id="qv-img" src="${esc(imgSrc(images[colors[0] && colors[0].img !== undefined ? colors[0].img : 0] || images[0]))}" alt=""></div>
+      <div class="qv-media"><img id="qv-img" src="${esc(imgSrc(images[first && first.img !== undefined ? first.img : 0] || images[0]))}" alt=""></div>
       <div class="qv-body">
         <h2 id="qv-title">${esc(data.name)}</h2>
         <div class="price"><span class="price-now">${money(data.price)}</span>${pct ? `<s class="price-was">${money(data.oldPrice)}</s><span class="price-save">${pct}% OFF</span>` : ""}</div>
         ${data.lp ? `<p class="opt-note">Lahore ${money(data.lp.lahore)} · Outside Lahore ${money(data.lp.other)} — set by your city at checkout.</p>` : ""}
-        ${colors.length ? `<fieldset class="opt"><legend>${esc(data.colorLabel || "Colour")}: <b id="qv-color">${esc(colors[0].name)}</b></legend><div class="swatches">${colors.map((c, i) => `<label class="swatch" title="${esc(c.name)}"><input type="radio" name="qv-color" value="${esc(c.name)}" ${i ? "" : "checked"} ${c.img !== undefined ? `data-img="${c.img}"` : ""}><span style="--sw:${c.hex || COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`).join("")}</div></fieldset>` : ""}
+        ${colors.length ? `<fieldset class="opt"><legend>${esc(data.colorLabel || "Colour")}: <b id="qv-color">${esc(first.name)}</b></legend><div class="swatches">${colors.map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="qv-color" value="${esc(c.name)}" ${c === first ? "checked" : ""}${c.soldOut ? " disabled" : ""} ${c.img !== undefined ? `data-img="${c.img}"` : ""}><span style="--sw:${c.hex || COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`).join("")}</div></fieldset>` : ""}
         <div class="qv-row"><span class="qv-label">Quantity</span><div class="qty"><button type="button" data-q="-1" aria-label="Decrease">${ICON.minus}</button><span id="qv-qty">1</span><button type="button" data-q="1" aria-label="Increase">${ICON.plus}</button></div></div>
         <button class="btn btn-cta btn-lg btn-block" data-act="buy">Buy Now</button>
         <button class="btn btn-outline btn-lg btn-block" data-act="add">${ICON.bag} Add to Cart</button>

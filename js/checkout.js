@@ -92,7 +92,7 @@
 
   /* colour options per product (for in-cart colour change) */
   window.SN.loadCatalog().then((list) => {
-    list.forEach((p) => { if (p.colors && p.colors.length > 1) colorMap[p.id] = p.colors.map((c) => c.name); });
+    list.forEach((p) => { if (p.colors && p.colors.length > 1) colorMap[p.id] = p.colors.filter((c) => !c.soldOut).map((c) => c.name); });
     render();
   });
 

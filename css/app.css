@@ -441,6 +441,10 @@ body.has-sticky-buy .wa-float, body.page-checkout .wa-float { bottom: 84px; }
 .swatch span { display: block; width: 38px; height: 38px; border-radius: 50%; background: var(--sw); border: 2px solid #fff; box-shadow: 0 0 0 1.5px var(--line); transition: box-shadow .15s; }
 .swatch input:checked + span { box-shadow: 0 0 0 2.5px var(--brand); }
 .swatch input:focus-visible + span { outline: 3px solid rgba(83, 36, 142, .4); outline-offset: 3px; }
+.swatch.is-out { cursor: not-allowed; }
+.swatch.is-out span { opacity: .45; position: relative; overflow: hidden; }
+.swatch.is-out span::after { content: ""; position: absolute; left: 50%; top: -10%; width: 2px; height: 120%; background: #6b6b76; transform: rotate(45deg); }
+.part-tile.is-out { opacity: .5; cursor: not-allowed; }
 .swatch em { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .seg { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; }
 .seg label { position: relative; cursor: pointer; }
