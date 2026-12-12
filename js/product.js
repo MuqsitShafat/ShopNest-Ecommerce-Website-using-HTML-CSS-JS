@@ -51,6 +51,15 @@
   const colorName = $("#color-name");
   const waBtn = $("#wa-order");
   let price = product.price;
+  let basePrice = product.price, baseOld = +form.dataset.old || 0, colorOff = 0; // colorOff: e.g. "Any colour" Rs 50 off
+  function showPrice() {
+    price = basePrice - colorOff;
+    const pct = baseOld > price ? Math.round((1 - price / baseOld) * 100) : 0;
+    const box = $("#pdp-price .price");
+    if (box) box.innerHTML = `<span class="price-now">${money(price)}</span>${baseOld > price ? `<s class="price-was">${money(baseOld)}</s><span class="price-save">Save ${money(baseOld - price)} (${pct}%)</span>` : ""}`;
+    const sticky = $("#sticky-price");
+    if (sticky) sticky.textContent = money(price);
+  }
   let pack = null; // selected multi-pack, e.g. { id: "5", label: "Pack of 5", qty: 5, freeDelivery: true }
   window.SN.track && window.SN.track("ViewContent", { content_ids: [product.id], content_name: product.name, content_type: "product", value: price, currency: "PKR" });
 
@@ -106,6 +115,8 @@
   form.addEventListener("change", (e) => {
     if (e.target.name === "color") {
       if (colorName) colorName.textContent = e.target.value;
+      const off = +(e.target.dataset.priceOff || 0);
+      if (off !== colorOff) { colorOff = off; showPrice(); }
       if (e.target.dataset.img !== undefined) goTo(+e.target.dataset.img);
     }
     if (e.target.name === "pack") {
@@ -114,13 +125,9 @@
       pack = pack && { ...pack, unit: r.dataset.unit || "pieces", slot: r.dataset.slot || "Piece" };
       renderPackColors(); // mixed pack: no colour choice · pick-each pack: one colour per piece
       if (pack && pack.mixed) goTo(0);
-      price = +r.dataset.price;
-      const old = +r.dataset.old;
-      const pct = old > price ? Math.round((1 - price / old) * 100) : 0;
-      const box = $("#pdp-price .price");
-      if (box) box.innerHTML = `<span class="price-now">${money(price)}</span>${old > price ? `<s class="price-was">${money(old)}</s><span class="price-save">Save ${money(old - price)} (${pct}%)</span>` : ""}`;
-      const sticky = $("#sticky-price");
-      if (sticky) sticky.textContent = money(price);
+      basePrice = +r.dataset.price;
+      baseOld = +r.dataset.old;
+      showPrice();
       const note = $("#pack-note");
       if (note) { note.hidden = !pack; note.textContent = pack ? `${pack.qty} ${pack.unit} in ${pack.mixed ? "mixed colours" : packPicks().length ? "the colours you choose below" : "the colour you pick"}${pack.freeDelivery ? " · FREE delivery on your whole order" : ""}` : ""; }
     }

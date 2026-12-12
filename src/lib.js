@@ -31,6 +31,7 @@ const COLOR_HEX = {
   "Green": "#2f8f5b", "Dark Green": "#1f5a3d", "Light Green": "#a8ecc8", "Sky Blue": "#7cc4f0",
   "Light Blue": "#a9d7f3", "Blue": "#5b9cf2", "Dark Blue": "#1f3a8a", "Purple": "#a283db",
   "Aurora Red": "#a3202b", "Glacier White": "#f2f2ee", "Aesthetic Purple": "#7f86b8",
+  "Any colour (we pick)": "linear-gradient(90deg, #1f1f24 50%, #f4f4f4 50%)",
 };
 
 /* ---------- icons (inline SVG, Lucide-style) ---------- */
@@ -116,7 +117,7 @@ function cartPayload(p, { full = false } = {}) {
   if (full) {
     payload.oldPrice = p.oldPrice || 0;
     payload.images = p.images;
-    payload.colors = (p.colors || []).map((c) => ({ name: c.name, img: c.img, hex: COLOR_HEX[c.name] || "#ccc", ...(c.soldOut ? { soldOut: true } : {}) }));
+    payload.colors = (p.colors || []).map((c) => ({ name: c.name, img: c.img, hex: COLOR_HEX[c.name] || "#ccc", ...(c.soldOut ? { soldOut: true } : {}), ...(c.priceOff ? { priceOff: c.priceOff } : {}) }));
     payload.colorLabel = p.colorLabel || "Colour";
     payload.tagline = p.tagline;
   }

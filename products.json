@@ -2128,15 +2128,18 @@
     "slug": "lm-130-three-head-fascia-massage-gun",
     "name": "LM-130 Three-Head Fascia Massage Gun",
     "category": "health-personal-care",
-    "price": 3450,
-    "oldPrice": 5500,
+    "price": 2949,
+    "oldPrice": 5898,
     "rating": 4.7,
     "ratingCount": 69,
     "images": [
+      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (2).jpg",
       "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun.jpg",
       "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (1).jpg",
-      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (2).jpg",
-      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (3).jpg"
+      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (3).jpg",
+      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (4).jpg",
+      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (5).jpg",
+      "images/LM-130 Fascia Massage Gun/LM-130 Fascia Massage Gun (6).jpg"
     ],
     "tagline": "Three massage heads working at once — deep relief for back, shoulders and legs.",
     "description": [
@@ -2175,6 +2178,10 @@
       [
         "Weight",
         "364g"
+      ],
+      [
+        "Colours",
+        "Black, White"
       ]
     ],
     "inBox": [
@@ -2187,7 +2194,27 @@
       [
         "Is it suitable for older people?",
         "Yes — start on the lowest speed for a gentle massage. Avoid bones, joints and any injuries."
+      ],
+      [
+        "What is “Any colour (we pick)”?",
+        "If the colour doesn't matter to you, choose it and save Rs 50 — we send Black or White, whichever is in stock."
       ]
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "img": 4
+      },
+      {
+        "name": "White",
+        "img": 5
+      },
+      {
+        "name": "Any colour (we pick)",
+        "img": 6,
+        "priceOff": 50,
+        "note": "Black or White, from stock"
+      }
     ]
   },
   {

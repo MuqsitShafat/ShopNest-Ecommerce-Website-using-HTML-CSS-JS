@@ -284,8 +284,13 @@ function productPage(p, products) {
       }).join("")}</div></div>
     </div>`
     : "";
-  const colorPicker = hasChoice
+  // Colours that change the price (e.g. LM-130 "Any colour (we pick)" Rs 50 off) are shown as labelled buttons
+  const colorButtons = hasChoice && colors.some((c) => c.priceOff)
     ? `<fieldset class="opt" id="color-opt"><legend>${esc(p.colorLabel || "Colour")}: <b id="color-name">${esc(firstColor.name)}</b></legend>
+      <div class="seg seg-pack seg-color">${colors.map((c) => `<label${c.soldOut ? ' class="is-out"' : ""}><input type="radio" name="color" value="${esc(c.name)}" ${c === firstColor ? "checked" : ""}${c.soldOut ? " disabled" : ""}${c.priceOff ? ` data-price-off="${c.priceOff}"` : ""} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span><i class="seg-dot" style="background:${COLOR_HEX[c.name] || "#ccc"}"></i>${esc(c.name)}${c.note ? `<em class="pack-mixed">${esc(c.note)}</em>` : ""}<small>${c.soldOut ? "Out of stock" : rs(p.price - (c.priceOff || 0)) + (c.priceOff ? ` · Save ${rs(c.priceOff)}` : "")}</small></span></label>`).join("")}</div></fieldset>`
+    : "";
+  const colorPicker = colorButtons || hasChoice
+    ? colorButtons || `<fieldset class="opt" id="color-opt"><legend>${esc(p.colorLabel || "Colour")}: <b id="color-name">${esc(firstColor.name)}</b></legend>
       <div class="swatches">${colors
         .map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="color" value="${esc(c.name)}" ${c === firstColor ? "checked" : ""}${c.soldOut ? " disabled" : ""} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span style="--sw:${COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`)
         .join("")}</div>${outColors.length ? `<p class="opt-note">${esc(outColors.map((c) => c.name).join(", "))}: out of stock</p>` : ""}</fieldset>`
@@ -313,7 +318,7 @@ function productPage(p, products) {
     <p class="pdp-pk">${esc(p.name)} price in Pakistan: <b>${rs(p.price)}</b>${p.oldPrice > p.price ? ` (was ${rs(p.oldPrice)})` : ""} · Cash on Delivery</p>
     <p class="pdp-tagline">${esc(p.tagline)}</p>
     <ul class="pdp-highlights">${(p.highlights || []).slice(0, 4).map((h) => `<li>${icon("check")}${esc(h)}</li>`).join("")}</ul>
-    <form class="pdp-form" id="pdp-form" data-product="${cartPayload(p)}">
+    <form class="pdp-form" id="pdp-form" data-product="${cartPayload(p)}" data-old="${p.oldPrice || 0}">
       ${locPicker}
       ${packPicker}
       ${colorPicker}

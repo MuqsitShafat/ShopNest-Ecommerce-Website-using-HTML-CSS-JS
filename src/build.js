@@ -279,7 +279,7 @@ const productBlock = (p) => {
 - Price: ${priceLine(p)}${p.locationPricing ? ` (Lahore ${rs(p.locationPricing.lahore)}, rest of Pakistan ${rs(p.locationPricing.other)})` : ""}
 - Category: ${cat.parent ? `${cat.parent.name} › ` : ""}${cat.name}
 - Availability: ${p.soldOut ? "Sold out" : "In stock"} · Cash on Delivery · delivery in ${C.deliveryTime}
-${p.colors && p.colors.length ? `- Colours: ${p.colors.map((c) => c.name + (c.soldOut ? " (out of stock)" : "")).join(", ")}\n` : ""}${p.ratingCount ? `- Customer rating: ${p.rating}/5 from ${p.ratingCount} ratings\n` : ""}
+${p.colors && p.colors.length ? `- Colours: ${p.colors.map((c) => c.name + (c.soldOut ? " (out of stock)" : "") + (c.priceOff ? ` (${rs(c.priceOff)} off)` : "")).join(", ")}\n` : ""}${p.ratingCount ? `- Customer rating: ${p.rating}/5 from ${p.ratingCount} ratings\n` : ""}
 ${p.tagline}
 
 ${p.description.join("\n\n")}

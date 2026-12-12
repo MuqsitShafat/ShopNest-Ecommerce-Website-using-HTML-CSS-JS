@@ -101,6 +101,7 @@
         const p = catalog && catalog.find((x) => x.id === (it.baseId || it.id));
         const c = p && (p.colors || []).find((x) => x.name === color);
         if (c && c.img !== undefined && p.images[c.img]) it.img = p.images[c.img];
+        if (p && !it.packOf && !it.lp && !p.locationPricing && it.id === p.id) it.price = p.price - ((c && c.priceOff) || 0);
       }
       this.save(list);
     },
@@ -257,7 +258,7 @@
   }, true);
 
   /* Same palette as src/lib.js COLOR_HEX (used for swatches rendered in the browser) */
-  const COLOR_HEX = { "Black": "#1f1f24", "White": "#ffffff", "Grey": "#a3a7b0", "Red": "#d43c3c", "Crimson": "#e2483a", "Pink": "#f5a9c0", "Hot Pink": "#ec4899", "Light Pink": "#fbcfe0", "Peach": "#f8c4a2", "Yellow": "#f5d34f", "Cream": "#efe4cc", "Light Brown": "#c9a27a", "Brown": "#7b4a2b", "Gold": "#d4a63c", "Mint Green": "#9fe0c9", "Green": "#2f8f5b", "Dark Green": "#1f5a3d", "Light Green": "#a8ecc8", "Sky Blue": "#7cc4f0", "Light Blue": "#a9d7f3", "Blue": "#5b9cf2", "Dark Blue": "#1f3a8a", "Purple": "#a283db" };
+  const COLOR_HEX = { "Black": "#1f1f24", "White": "#ffffff", "Grey": "#a3a7b0", "Red": "#d43c3c", "Crimson": "#e2483a", "Pink": "#f5a9c0", "Hot Pink": "#ec4899", "Light Pink": "#fbcfe0", "Peach": "#f8c4a2", "Yellow": "#f5d34f", "Cream": "#efe4cc", "Light Brown": "#c9a27a", "Brown": "#7b4a2b", "Gold": "#d4a63c", "Mint Green": "#9fe0c9", "Green": "#2f8f5b", "Dark Green": "#1f5a3d", "Light Green": "#a8ecc8", "Sky Blue": "#7cc4f0", "Light Blue": "#a9d7f3", "Blue": "#5b9cf2", "Dark Blue": "#1f3a8a", "Purple": "#a283db", "Any colour (we pick)": "linear-gradient(90deg, #1f1f24 50%, #f4f4f4 50%)" };
 
   /* ---------- quick options popup (choose colour without leaving the page) ---------- */
   let qv = null, qvLastFocus = null;
@@ -285,7 +286,7 @@
         <h2 id="qv-title">${esc(data.name)}</h2>
         <div class="price"><span class="price-now">${money(data.price)}</span>${pct ? `<s class="price-was">${money(data.oldPrice)}</s><span class="price-save">${pct}% OFF</span>` : ""}</div>
         ${data.lp ? `<p class="opt-note">Lahore ${money(data.lp.lahore)} · Outside Lahore ${money(data.lp.other)} — set by your city at checkout.</p>` : ""}
-        ${colors.length ? `<fieldset class="opt"><legend>${esc(data.colorLabel || "Colour")}: <b id="qv-color">${esc(first.name)}</b></legend><div class="swatches">${colors.map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="qv-color" value="${esc(c.name)}" ${c === first ? "checked" : ""}${c.soldOut ? " disabled" : ""} ${c.img !== undefined ? `data-img="${c.img}"` : ""}><span style="--sw:${c.hex || COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`).join("")}</div></fieldset>` : ""}
+        ${colors.length ? `<fieldset class="opt"><legend>${esc(data.colorLabel || "Colour")}: <b id="qv-color">${esc(first.name)}</b></legend><div class="swatches">${colors.map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="qv-color" value="${esc(c.name)}" ${c === first ? "checked" : ""}${c.soldOut ? " disabled" : ""}${c.priceOff ? ` data-price-off="${c.priceOff}"` : ""} ${c.img !== undefined ? `data-img="${c.img}"` : ""}><span style="--sw:${c.hex || COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`).join("")}</div></fieldset>` : ""}
         <div class="qv-row"><span class="qv-label">Quantity</span><div class="qty"><button type="button" data-q="-1" aria-label="Decrease">${ICON.minus}</button><span id="qv-qty">1</span><button type="button" data-q="1" aria-label="Increase">${ICON.plus}</button></div></div>
         <button class="btn btn-cta btn-lg btn-block" data-act="buy">Buy Now</button>
         <button class="btn btn-outline btn-lg btn-block" data-act="add">${ICON.bag} Add to Cart</button>
@@ -306,7 +307,8 @@
       const act = e.target.closest("[data-act]");
       if (!act) return;
       const color = wrap.querySelector('input[name="qv-color"]:checked')?.value;
-      const item = { id: data.id, name: data.name, price: data.price, img: data.img, cat: data.cat, slug: data.slug };
+      const off = +(wrap.querySelector('input[name="qv-color"]:checked')?.dataset.priceOff || 0);
+      const item = { id: data.id, name: data.name, price: data.price - off, img: data.img, cat: data.cat, slug: data.slug };
       if (data.lp) item.lp = data.lp;
       if (color) item.color = color;
       const sw = wrap.querySelector('input[name="qv-color"]:checked');
@@ -319,7 +321,9 @@
     });
     wrap.addEventListener("change", (e) => {
       if (e.target.name !== "qv-color") return;
-      wrap.querySelector("#qv-color").textContent = e.target.value;
+      wrap.querySelector("#qv-color").textContent = e.target.value + (+e.target.dataset.priceOff ? ` · Save ${money(+e.target.dataset.priceOff)}` : "");
+      const now = wrap.querySelector(".qv .price-now");
+      if (now) now.textContent = money(data.price - +(e.target.dataset.priceOff || 0));
       if (e.target.dataset.img !== undefined) wrap.querySelector("#qv-img").src = imgSrc(images[+e.target.dataset.img] || images[0]);
     });
     wrap.addEventListener("keydown", (e) => {
@@ -525,7 +529,8 @@
     items.forEach((i) => {
       const p = list.find((x) => x.id === i.id);
       if (!p || i.lp || p.locationPricing) return; // city-priced deals are set at checkout
-      if (i.price !== p.price) { i.price = p.price; changed = true; }
+      const off = ((p.colors || []).find((c) => c.name === i.color) || {}).priceOff || 0; // e.g. "Any colour" Rs 50 off
+      if (i.price !== p.price - off) { i.price = p.price - off; changed = true; }
       if (i.name && i.name !== p.name) { i.name = p.name; changed = true; }
     });
     if (changed) Cart.save(items);

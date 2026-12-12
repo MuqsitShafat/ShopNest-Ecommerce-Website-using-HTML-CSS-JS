@@ -626,6 +626,9 @@ body.has-sticky-buy .wa-float, body.page-checkout .wa-float { bottom: 84px; }
 .pack-color { display: flex; flex-direction: column; gap: .25rem; font-size: .78rem; font-weight: 600; color: var(--ink-3); }
 .pack-color select { font: inherit; font-size: .9rem; font-weight: 600; color: var(--ink); padding: .55rem .6rem; border: 1.5px solid var(--line, #ddd); border-radius: 10px; background: #fff; }
 .pack-color select:focus { outline: 2px solid var(--brand); outline-offset: 1px; }
+.seg-color { grid-auto-flow: row; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); }
+.seg-color .seg-dot { display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); margin-bottom: .15rem; }
+.seg-color .is-out { opacity: .5; cursor: not-allowed; }
 .seg-pack small { font-size: .76rem; font-weight: 600; color: var(--ink-3); }
 .seg-pack input:checked + span small { color: var(--brand); }
 .track-form { display: flex; gap: .6rem; }
