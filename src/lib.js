@@ -393,7 +393,7 @@ function commerceData() {
 function page(opts) {
   const { base = "", body, active = "", scripts = [], bodyClass = "", noDrawer = false } = opts;
   return `${head(opts)}
-<body class="${bodyClass}" ${commerceData()}>
+<body class="${bodyClass}" ${commerceData()}${scripts.includes("checkout.js") && C.metaPixelId ? ` data-pixel="${C.metaPixelId}"` : ""}>
 ${pixelNoscript()}
 <a class="skip-link" href="#main">Skip to content</a>
 ${header(base, active)}

@@ -237,6 +237,25 @@
     };
   }
 
+  /* ---------- Meta advanced matching (Purchase) ----------
+     Normalised the way Meta asks: phone with country code and digits only (92XXXXXXXXXX),
+     names and city lowercase letters only, country as a 2-letter code. external_id = order ID. */
+  function metaUserData(o) {
+    const clean = (s) => String(s || "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+    const parts = String(o.customer.name || "").trim().split(/\s+/);
+    const digits = String(o.customer.phone || "").replace(/\D/g, "");
+    const d = {
+      ph: digits.startsWith("92") ? digits : digits ? "92" + digits.replace(/^0/, "") : "",
+      fn: clean(parts[0]),
+      ln: clean(parts.slice(1).join("")),
+      ct: clean(o.customer.city),
+      country: "pk",
+      external_id: String(o.orderId || ""),
+    };
+    Object.keys(d).forEach((k) => { if (!d[k]) delete d[k]; });
+    return d;
+  }
+
   /* ---------- abandoned checkouts ----------
      Once a valid number (03XXXXXXXXX) is typed, save the cart as a lead so we can follow up on WhatsApp.
      One document per phone number (the number is the document ID), updated as details change.
@@ -333,6 +352,9 @@
     try {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "purchase", ecommerce: { transaction_id: orderData.orderId, value: orderData.total, currency: "PKR", items: orderData.items.map((i) => ({ item_id: i.id, item_name: i.name, price: i.price, quantity: i.qty })) } });
+      // Advanced matching: give the Pixel the buyer details (it SHA-256 hashes them in the browser before sending)
+      const pixelId = document.body.dataset.pixel;
+      if (pixelId && typeof window.fbq === "function") window.fbq("init", pixelId, metaUserData(orderData));
       if (window.SN.track) window.SN.track("Purchase", { value: orderData.total, currency: "PKR", content_type: "product", content_ids: orderData.items.map((i) => i.id), contents: orderData.items.map((i) => ({ id: i.id, quantity: i.qty, item_price: i.price })), num_items: orderData.items.reduce((n, i) => n + i.qty, 0), order_id: orderData.orderId }, { eventID: orderData.orderId });
     } catch (e) { /* ignore */ }
 
