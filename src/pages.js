@@ -225,6 +225,7 @@ function seoProductTitle(p) {
   return (name + " Price in Pakistan").length <= 62 ? `${name} Price in Pakistan` : `${name} — Buy Online`;
 }
 function seoProductDesc(p, pct) {
+  if (p.seoDesc) return p.seoDesc;
   const tail = `Cash on Delivery across Pakistan · ${C.deliveryTime} delivery · ${C.replacementDays}-day replacement.`;
   const head = `${p.name}: ${rs(p.price)}${pct ? ` (${pct}% off)` : ""}.`;
   const withTag = `${head} ${p.tagline} ${tail}`;
@@ -232,7 +233,7 @@ function seoProductDesc(p, pct) {
 }
 const productFaqs = (p) => [
   ["Can I pay cash on delivery?", `Yes — pay the rider when your parcel arrives, anywhere in Pakistan (${rs(C.codFee)} COD fee). Or pay online via JazzCash / bank transfer for FREE delivery and no COD fee.`],
-  ["When will it arrive?", `In ${C.deliveryTime}, all over Pakistan. ${p.price >= C.freeShippingOver ? "Good news: this product ships FREE." : `Delivery is FREE on orders over ${rs(C.freeShippingOver)} — otherwise ${rs(C.shippingFee)}. Pay online and delivery is always FREE.`}`],
+  ["When will it arrive?", `In ${C.deliveryTime}, all over Pakistan. ${p.price >= C.freeShippingOver || p.freeDelivery ? "Good news: this product ships FREE." : `Delivery is FREE on orders over ${rs(C.freeShippingOver)} — otherwise ${rs(C.shippingFee)}. Pay online and delivery is always FREE.`}`],
   ["What if it arrives damaged or doesn't work?", `We'll replace it free. Send us your unboxing video on WhatsApp within ${C.replacementDays} days of delivery.`],
   ["Can I cancel my order?", "Yes — any time before it's dispatched. Just message us on WhatsApp or call."],
 ]
@@ -254,8 +255,8 @@ function productPage(p, products) {
   const hasChoice = colors.length > 1;
   const firstColor = colors.find((c) => !c.soldOut) || colors[0]; // first colour in stock
   const outColors = colors.filter((c) => c.soldOut);
-  const freeShip = p.price >= C.freeShippingOver;
-  const waText = `Hi ShopNest! I want to order:\n${p.name}${firstColor || (p.parts || []).length ? " ({colour})" : ""}\nPrice: ${rs(p.price)}\nLink: ${absUrl(productUrl(p))}`;
+  const freeShip = p.price >= C.freeShippingOver || !!p.freeDelivery; // "freeDelivery": true in products.json = this product always ships FREE
+  const waText = `Hi ShopNest! I want to order:\n${p.name}${p.mixedColours ? ` (${p.mixedColours})` : ""}${firstColor || (p.parts || []).length ? " ({colour})" : ""}\nPrice: ${rs(p.price)}\nLink: ${absUrl(productUrl(p))}`;
 
   const gallery = `<div class="gallery" id="gallery">
     <div class="gallery-main" id="gallery-main" tabindex="0" aria-label="Product images">
@@ -301,7 +302,7 @@ function productPage(p, products) {
         .map((c) => `<label class="swatch${c.soldOut ? " is-out" : ""}" title="${esc(c.name)}${c.soldOut ? " — out of stock" : ""}"><input type="radio" name="color" value="${esc(c.name)}" ${c === firstColor ? "checked" : ""}${c.soldOut ? " disabled" : ""} ${c.img !== undefined ? `data-img="${c.img}" data-cart-img="${esc(p.images[c.img])}"` : ""}><span style="--sw:${COLOR_HEX[c.name] || "#ccc"}"></span><em>${esc(c.name)}</em></label>`)
         .join("")}</div>${outColors.length ? `<p class="opt-note">${esc(outColors.map((c) => c.name).join(", "))}: out of stock</p>` : ""}</fieldset>`
     : "";
-  // Multi-packs (e.g. Paper Soap "Pack of 5"): pick one; a pack can carry FREE delivery for the whole order
+  // Multi-packs (e.g. Pearl Tasbih "Pack of 2"): pick one; a pack can carry FREE delivery for the whole order
   const packPicker = (p.packs || []).length
     ? `<fieldset class="opt opt-pack"><legend>Choose pack</legend><div class="seg seg-pack">
         <label><input type="radio" name="pack" value="" data-price="${p.price}" data-old="${p.oldPrice || 0}" checked><span>Single<small>${rs(p.price)}</small></span></label>
@@ -320,14 +321,14 @@ function productPage(p, products) {
     <h1>${esc(p.name)}</h1>
     <div class="pdp-rating">${stars(p, false)}${p.ratingCount ? `<a href="#details">${p.ratingCount} ratings</a>` : ""}${p.bestseller ? `<span class="badge badge-hot">Bestseller</span>` : p.badge ? `<span class="badge badge-hot">${esc(p.badge)}</span>` : ""}${offerTag(p)}</div>
     <div id="pdp-price">${priceBlock(p, true)}</div>
-    <p class="pdp-fees">🚚 FREE delivery on all orders of ${rs(C.freeShippingOver)} or more</p>
-    <p class="pdp-pk">${esc(p.name)} price in Pakistan: <b>${rs(p.price)}</b>${p.oldPrice > p.price ? ` (was ${rs(p.oldPrice)})` : ""} · Cash on Delivery</p>
+    <p class="pdp-fees">${p.freeDelivery ? "🚚 FREE delivery on this product, all over Pakistan" : `🚚 FREE delivery on all orders of ${rs(C.freeShippingOver)} or more`}</p>
+    <p class="pdp-pk">${esc(p.name)} price in Pakistan: <b>${rs(p.price)}</b>${p.oldPrice > p.price ? ` (was ${rs(p.oldPrice)})` : ""}${p.freeDelivery ? " · FREE delivery · Cash on Delivery available" : " · Cash on Delivery"}</p>
     <p class="pdp-tagline">${esc(p.tagline)}</p>
     <ul class="pdp-highlights">${(p.highlights || []).slice(0, 4).map((h) => `<li>${icon("check")}${esc(h)}</li>`).join("")}</ul>
     <form class="pdp-form" id="pdp-form" data-product="${cartPayload(p)}" data-old="${p.oldPrice || 0}">
       ${locPicker}
       ${packPicker}
-      ${colorPicker}
+      ${colorPicker}${p.mixedColours ? `<p class="opt-note pdp-colors">Colours: <b>Mixed (assorted)</b></p>` : ""}
       ${partsPicker}
       <div class="pdp-actions">
         <div class="qty" aria-label="Quantity"><button type="button" data-qty="-1" aria-label="Decrease">${icon("minus")}</button><input type="number" name="qty" value="1" min="1" max="20" inputmode="numeric" aria-label="Quantity"><button type="button" data-qty="1" aria-label="Increase">${icon("plus")}</button></div>
@@ -364,7 +365,7 @@ ${G.guidesFor(p.id).map((g) => `<a class="card guide-mini" href="${base}${G.guid
   <section class="section section-tint"><div class="container faq-wrap">
     <div><h2>Order with confidence</h2>
       <ul class="policy-points">
-        <li>${icon("truck")}<span><b>Delivery:</b> ${C.deliveryTime} all over Pakistan. ${rs(C.shippingFee)} delivery fee on Cash on Delivery orders — FREE over ${rs(C.freeShippingOver)}, and always FREE when you pay online.</span></li>
+        <li>${icon("truck")}<span><b>Delivery:</b> ${C.deliveryTime} all over Pakistan. ${p.freeDelivery ? "FREE delivery on this product, with Cash on Delivery or online payment." : `${rs(C.shippingFee)} delivery fee on Cash on Delivery orders — FREE over ${rs(C.freeShippingOver)}, and always FREE when you pay online.`}</span></li>
         <li>${icon("cash")}<span><b>Payment:</b> Cash on Delivery (+${rs(C.codFee)} COD fee) or JazzCash / bank transfer (FREE delivery, no COD fee).</span></li>
         <li>${icon("refresh")}<span><b>Replacement:</b> ${C.replacementDays} days for damaged, faulty or wrong items (unboxing video required).</span></li>
       </ul>
@@ -394,7 +395,7 @@ ${rail(related, base, { title: "You may also like", href: collectionUrl(cat), li
       "@type": "Offer", priceCurrency: "PKR", price: p.price, url: absUrl(productUrl(p)), itemCondition: "https://schema.org/NewCondition",
       availability: p.soldOut ? "https://schema.org/OutOfStock" : "https://schema.org/InStock", seller: { "@id": absUrl("#org") },
       shippingDetails: { "@type": "OfferShippingDetails",
-        shippingRate: { "@type": "MonetaryAmount", value: p.price >= C.freeShippingOver ? 0 : C.shippingFee, currency: "PKR" },
+        shippingRate: { "@type": "MonetaryAmount", value: p.price >= C.freeShippingOver || p.freeDelivery ? 0 : C.shippingFee, currency: "PKR" },
         shippingDestination: { "@type": "DefinedRegion", addressCountry: "PK" },
         deliveryTime: { "@type": "ShippingDeliveryTime", handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 1, unitCode: "DAY" }, transitTime: { "@type": "QuantitativeValue", minValue: 3, maxValue: 5, unitCode: "DAY" } } },
       hasMerchantReturnPolicy: { "@type": "MerchantReturnPolicy", applicableCountry: "PK", returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow", merchantReturnDays: C.replacementDays, returnFees: "https://schema.org/FreeReturn", returnMethod: "https://schema.org/ReturnByMail" },

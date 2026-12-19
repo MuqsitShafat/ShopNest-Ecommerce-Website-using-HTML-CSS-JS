@@ -109,7 +109,7 @@
     clear() { this.save([]); },
     count() { return this.get().reduce((s, i) => s + i.qty, 0); },
     subtotal() { return this.get().reduce((s, i) => s + i.price * i.qty, 0); },
-    freeShip() { return this.get().some((i) => i.freeShip); }, // e.g. Paper Soap Pack of 5 = FREE delivery
+    freeShip() { return this.get().some((i) => i.freeShip); }, // e.g. Paper Soap Pack of 8 = FREE delivery
   };
 
   /* ---------- toast ---------- */
@@ -167,7 +167,7 @@
   /* ---------- free-shipping progress ---------- */
   function shipProgressHTML(subtotal) {
     if (subtotal <= 0) return "";
-    if (subtotal < RULES.free && Cart.freeShip()) return `🎉 Your Pack of 5 gets <b>FREE delivery!</b><div class="ship-bar"><i style="width:100%"></i></div>`;
+    if (subtotal < RULES.free && Cart.freeShip()) return `🎉 Your order gets <b>FREE delivery!</b><div class="ship-bar"><i style="width:100%"></i></div>`;
     if (subtotal >= RULES.free) return `🎉 You've unlocked <b>FREE delivery!</b><div class="ship-bar"><i style="width:100%"></i></div>`;
     const pct = Math.min(100, (subtotal / RULES.free) * 100);
     return `Add <b>${money(RULES.free - subtotal)}</b> more for <b>FREE delivery</b><div class="ship-bar"><i style="width:${pct}%"></i></div>`;
@@ -310,7 +310,8 @@
       const off = +(wrap.querySelector('input[name="qv-color"]:checked')?.dataset.priceOff || 0);
       const item = { id: data.id, name: data.name, price: data.price - off, img: data.img, cat: data.cat, slug: data.slug };
       if (data.lp) item.lp = data.lp;
-      if (color) item.color = color;
+      if (data.freeShip) item.freeShip = true;
+      if (color || data.color) item.color = color || data.color;
       const sw = wrap.querySelector('input[name="qv-color"]:checked');
       if (sw && sw.dataset.img !== undefined && images[+sw.dataset.img]) item.img = images[+sw.dataset.img];
       Cart.add(item, qty);
@@ -444,7 +445,7 @@
       cartProducts.forEach((c) => { const i = (PAIRS[c.id] || []).indexOf(p.id); if (i >= 0 && i < best) best = i; });
       return best;
     };
-    const crosses = (p) => p.price >= gap;
+    const crosses = (p) => p.price >= gap || !!p.freeDelivery; // a free-delivery item makes the whole order ship free
     const scored = pool.map((p) => ({ p, r: relevance(p), x: crosses(p), m: marginOf(p) }));
     // Related items: closeness to the cart + margin, then "unlocks free delivery", best pairing, cheapest crossing item
     const related = scored.filter((s) => s.r > 0).sort((a, b) =>
@@ -473,6 +474,8 @@
       const choose = p.colors && p.colors.length > 1;
       const payload = { id: p.id, name: p.name, price: p.price, img: p.images[0], cat: p.category, slug: p.slug };
       if (p.locationPricing) payload.lp = p.locationPricing;
+      if (p.freeDelivery) payload.freeShip = true;
+      if (p.mixedColours) payload.color = p.mixedColours;
       if (choose) Object.assign(payload, { oldPrice: p.oldPrice || 0, images: p.images, colors: p.colors, colorLabel: p.colorLabel || "Colour" });
       const tags = (r >= 2 ? `<i class="upsell-tag is-match">Goes with your order</i>` : "") + (x ? `<i class="upsell-tag is-free">Unlocks FREE delivery</i>` : "");
       return `<div class="upsell-item${idx >= visible ? " is-extra" : ""}"><a href="${BASE}products/${esc(p.slug)}/"><img src="${esc(thumbSrc(p.images[0]))}" data-full="${esc(imgSrc(p.images[0]))}" alt="" loading="lazy"></a>
@@ -524,16 +527,25 @@
   let focusIdx = -1;
   // Items added before a price change keep the old price in localStorage: refresh them from products.json
   function syncCartPrices(list) {
-    const items = Cart.get();
+    let items = Cart.get();
     let changed = false;
+    // a pack that is no longer sold (e.g. old Paper Soap "Pack of 5") is taken out of the cart
+    const gone = (i) => { const b = i.packOf && i.baseId && list.find((x) => x.id === i.baseId); return !!b && !(b.packs || []).some((k) => i.id === b.id + "-" + k.id); };
+    if (items.some(gone)) { items = items.filter((i) => !gone(i)); changed = true; }
     items.forEach((i) => {
       const p = list.find((x) => x.id === i.id);
+      if (p && p.freeDelivery && !i.freeShip) { i.freeShip = true; changed = true; } // e.g. Paper Soap Pack of 8
+      if (p && p.mixedColours && i.color !== p.mixedColours) { i.color = p.mixedColours; i.key = lineKey(i.id, i.color); i.colors = Array(i.qty).fill(i.color); if (p.images && p.images[0]) i.img = p.images[0]; changed = true; }
       if (!p || i.lp || p.locationPricing) return; // city-priced deals are set at checkout
       const off = ((p.colors || []).find((c) => c.name === i.color) || {}).priceOff || 0; // e.g. "Any colour" Rs 50 off
       if (i.price !== p.price - off) { i.price = p.price - off; changed = true; }
       if (i.name && i.name !== p.name) { i.name = p.name; changed = true; }
     });
-    if (changed) Cart.save(items);
+    if (changed) { // lines that became identical (e.g. two old soap colours, now both "Mixed colours") are merged
+      const merged = [];
+      items.forEach((i) => { const d = merged.find((m) => m.key === i.key); if (d) { d.qty = Math.min(99, d.qty + i.qty); if (d.color) d.colors = Array(d.qty).fill(d.color); } else merged.push(i); });
+      Cart.save(merged);
+    }
   }
   function loadCatalog() {
     if (catalog) return Promise.resolve(catalog);

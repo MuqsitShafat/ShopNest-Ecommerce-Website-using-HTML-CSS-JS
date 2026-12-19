@@ -2362,58 +2362,49 @@
   {
     "id": "sp-paper-soap",
     "slug": "new-season-paper-hand-soap",
-    "name": "New Season Paper Hand Soap (Travel Tube)",
+    "name": "New Season Paper Hand Soap – Pack of 8",
     "category": "health-personal-care",
-    "price": 99,
-    "oldPrice": 150,
-    "rating": 4.8,
+    "price": 999,
+    "oldPrice": 1499,
+    "rating": 4.9,
     "ratingCount": 138,
+    "freeDelivery": true,
+    "mixedColours": "Mixed colours",
+    "seoDesc": "New Season Paper Hand Soap, pack of 8 tubes in mixed colours: Rs 999 (33% off). Clean hands anywhere with just water. FREE delivery, Cash on Delivery.",
     "images": [
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap Pack of 8.jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap Pack of 8 (2).jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap Pack of 8 (3).jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap Pack of 8 (4).jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap Pack of 8 (5).jpg"
+    ],
+    "_hiddenImagesNote": "hiddenImages are NOT shown anywhere on the site, but the files stay on the server. To show one again, move its line from hiddenImages back into images (first image = main photo), then run: python tools/make-thumbs.py && node src/build.js",
+    "hiddenImages": [
       "images/New Season Paper Hand Soap/New Season Paper Hand Soap.jpg",
       "images/New Season Paper Hand Soap/New Season Paper Hand Soap (1).jpg",
-      "images/New Season Paper Hand Soap/New Season Paper Hand Soap (2).jpg",
       "images/New Season Paper Hand Soap/New Season Paper Hand Soap (3).jpg",
-      "images/New Season Paper Hand Soap/New Season Paper Hand Soap (4).jpg",
       "images/New Season Paper Hand Soap/New Season Paper Hand Soap (5).jpg",
       "images/colors/new-season-paper-hand-soap/pink.jpg",
       "images/colors/new-season-paper-hand-soap/green.jpg",
       "images/colors/new-season-paper-hand-soap/white.jpg",
       "images/colors/new-season-paper-hand-soap/blue.jpg",
-      "images/colors/new-season-paper-hand-soap/purple.jpg"
+      "images/colors/new-season-paper-hand-soap/purple.jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap (2).jpg",
+      "images/New Season Paper Hand Soap/New Season Paper Hand Soap (4).jpg"
     ],
-    "colors": [
-      {
-        "name": "Pink",
-        "img": 6
-      },
-      {
-        "name": "Green",
-        "img": 7
-      },
-      {
-        "name": "White",
-        "img": 8
-      },
-      {
-        "name": "Blue",
-        "img": 9
-      },
-      {
-        "name": "Purple",
-        "img": 10
-      }
-    ],
-    "tagline": "Clean hands anywhere — just add water. Fits in your pocket.",
+    "tagline": "8 tubes of paper soap in mixed colours. Clean hands anywhere with just water.",
     "description": [
-      "Public washrooms with no soap. School trips. Travel. Pull out one sheet, add water, and it lathers instantly into fresh, lightly scented soap.",
-      "Each sheet is single-use and hygienic — no shared soap bars. Toss a tube into every bag."
+      "Eight tubes of New Season paper soap in mixed colours, so there is one for every bag: school bag, office bag, handbag and the car. Pull out a sheet, add a little water, and it lathers instantly into fresh, lightly scented soap.",
+      "Each sheet is single-use and hygienic: no shared soap bars and nothing to spill. Gentle enough for kids, so clean hands are always within reach at school, at work or in a public washroom with no soap.",
+      "Great value: 8 tubes in one pack, with FREE delivery all over Pakistan."
     ],
     "highlights": [
+      "8 tubes in one pack, mixed colours",
+      "Free delivery all over Pakistan",
       "Dissolves into soap with a splash of water",
-      "Pocket-size travel tube",
       "Hygienic single-use sheets",
-      "Lightly scented",
-      "5 colours"
+      "One tube for every bag: school, office, handbag, car",
+      "Lightly scented and gentle for kids"
     ],
     "specs": [
       [
@@ -2421,30 +2412,30 @@
         "Paper soap sheets"
       ],
       [
-        "Packaging",
-        "Travel tube"
+        "Pack",
+        "8 tubes"
+      ],
+      [
+        "Colours",
+        "Mixed"
       ]
     ],
     "inBox": [
-      "1 × tube of paper soap sheets"
+      "8 × tubes of paper soap sheets (mixed colours)"
     ],
     "faqs": [
       [
         "Is it safe for kids?",
         "Yes — it's gentle soap in sheet form, great for school bags."
+      ],
+      [
+        "Can I choose colours?",
+        "No. The colours are mixed and assorted, so each pack comes with 8 tubes in a mix of colours."
+      ],
+      [
+        "Is delivery free?",
+        "Yes. This pack ships FREE all over Pakistan. With Cash on Delivery you pay only the usual COD fee; pay online and there is no COD fee."
       ]
-    ],
-    "packs": [
-      {
-        "id": "5",
-        "label": "Pack of 5",
-        "qty": 5,
-        "price": 499,
-        "oldPrice": 750,
-        "freeDelivery": true,
-        "mixed": "Mixed colours",
-        "unit": "tubes"
-      }
     ]
   },
   {

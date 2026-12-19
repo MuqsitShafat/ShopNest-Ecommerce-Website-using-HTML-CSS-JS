@@ -114,6 +114,8 @@ function thumb(img) {
 function cartPayload(p, { full = false } = {}) {
   const payload = { id: p.id, name: p.name, price: p.price, img: p.images[0], cat: catBySlug(p.category).name, slug: p.slug };
   if (p.locationPricing) payload.lp = p.locationPricing;
+  if (p.freeDelivery) payload.freeShip = true; // e.g. Paper Soap Pack of 8: the whole order ships FREE
+  if (p.mixedColours) payload.color = p.mixedColours; // no colour choice: cart, checkout and admin show "Mixed colours"
   if (full) {
     payload.oldPrice = p.oldPrice || 0;
     payload.images = p.images;

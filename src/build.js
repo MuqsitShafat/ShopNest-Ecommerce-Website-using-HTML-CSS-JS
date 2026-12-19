@@ -20,6 +20,8 @@ const ROOT = path.resolve(__dirname, "..");
 const allProducts = JSON.parse(fs.readFileSync(path.join(ROOT, "products.json"), "utf8"));
 // "hidden": true keeps a product's data in products.json but takes it off the whole site.
 // Its old address forwards to "hiddenRedirect" (another product id), or to the shop. Delete the two lines to bring it back.
+// "hiddenImages": [...] lists photo files of a product that are kept on the server but NOT shown anywhere on the site
+// (only "images" is used). To show one again, move its line from "hiddenImages" back into "images".
 const hiddenProducts = allProducts.filter((p) => p.hidden);
 const products = allProducts.filter((p) => !p.hidden);
 
@@ -160,7 +162,7 @@ if (SITE) {
     const parent = cat.parent || cat;
     const brand = (p.specs.find(([k]) => k === "Brand") || [])[1];
     const mpn = (p.specs.find(([k]) => k === "Model") || [])[1];
-    const ship = p.price >= C.freeShippingOver ? 0 : C.shippingFee;
+    const ship = p.price >= C.freeShippingOver || p.freeDelivery ? 0 : C.shippingFee;
     return `    <item>
       <g:id>${xml(p.id)}</g:id>
       <g:title>${xml(p.name.slice(0, 150))}</g:title>
