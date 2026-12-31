@@ -244,6 +244,16 @@ const offerTag = (p) => p.offerTag
   ? `<span class="offer-tag"><svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 6.6L21 11l-6.8 2.4L12 20l-2.2-6.6L3 11l6.8-2.4z"/></svg>${esc(p.offerTag)}</span><style>.offer-tag{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.3rem;padding:.22rem .7rem;border-radius:999px;font-size:.72rem;font-weight:700;letter-spacing:.02em;line-height:1.3;white-space:nowrap;color:#fff;background:linear-gradient(100deg,var(--brand) 0%,#7a3fc4 55%,var(--sale) 130%);box-shadow:0 2px 8px rgba(83,36,142,.22)}.offer-tag svg{flex:none;opacity:.95}.offer-tag::after{content:"";position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.42),transparent);transform:translateX(-160%) skewX(-20deg);animation:offer-shine 4.5s ease-in-out 1s infinite;pointer-events:none}@keyframes offer-shine{0%,72%{transform:translateX(-160%) skewX(-20deg)}100%{transform:translateX(330%) skewX(-20deg)}}@media (prefers-reduced-motion:reduce){.offer-tag::after{animation:none;opacity:0}}</style>`
   : "";
 
+/* Product video ("video" + "videoPoster" in products.json, e.g. XC-901): one more gallery slide after all the photos,
+   in the same box as the photos. Tap to play (it has sound, so no autoplay); it pauses when the customer swipes away.
+   Its small style and script live here so no other page changes. Delete the two lines in products.json to remove it. */
+const videoSlide = (p, base) => p.video
+  ? `<figure class="gallery-video"><video src="${base}${encPath(p.video)}"${p.videoPoster ? ` poster="${base}${encPath(p.videoPoster)}"` : ""} controls playsinline preload="none" width="1080" height="1440" aria-label="${esc(p.name)} video"></video></figure><style>.gallery-main video{display:block;width:100%;height:100%;object-fit:contain;background:var(--bg-soft)}.gallery-thumbs .thumb-video{position:relative}.thumb-video .thumb-play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:rgba(0,0,0,.28)}</style><script>(function(){var v=document.querySelector(".gallery-video video");if(v&&"IntersectionObserver"in window)new IntersectionObserver(function(e){e.forEach(function(x){if(x.intersectionRatio<.5)v.pause()})},{threshold:[0,.5,1]}).observe(v)})()</script>`
+  : "";
+const videoThumb = (p, base, i) => p.video
+  ? `<button class="thumb-video" data-index="${i}" aria-label="Show video"><img src="${base}${encPath(thumb(p.videoPoster || p.images[0]))}" alt="" loading="lazy" width="120" height="160"><span class="thumb-play"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></button>`
+  : "";
+
 function productPage(p, products) {
   const base = "../../";
   const cat = catBySlug(p.category);
@@ -260,12 +270,12 @@ function productPage(p, products) {
 
   const gallery = `<div class="gallery" id="gallery">
     <div class="gallery-main" id="gallery-main" tabindex="0" aria-label="Product images">
-      ${imgs.map((src, i) => `<figure><img src="${base}${src}" alt="${esc(i === 0 ? `${p.name} — ${p.tagline}` : `${p.name} — photo ${i + 1}`)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="900" height="1200"></figure>`).join("")}
+      ${imgs.map((src, i) => `<figure><img src="${base}${src}" alt="${esc(i === 0 ? `${p.name} — ${p.tagline}` : `${p.name} — photo ${i + 1}`)}" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} width="900" height="1200"></figure>`).join("")}${videoSlide(p, base)}
     </div>
     ${pct ? `<span class="pcard-off gallery-off"><b>${pct}%</b> OFF</span>` : ""}
-    ${imgs.length > 1 ? `<button class="gallery-nav prev" aria-label="Previous image">${icon("left")}</button><button class="gallery-nav next" aria-label="Next image">${icon("right")}</button>
-    <div class="gallery-thumbs" role="tablist">${imgs.map((src, i) => `<button class="${i ? "" : "is-active"}" data-index="${i}" aria-label="Show image ${i + 1}"><img src="${base}${encPath(thumb(p.images[i]))}" alt="" loading="lazy" width="120" height="160"></button>`).join("")}</div>
-    <div class="gallery-dots">${imgs.map((_, i) => `<i class="${i ? "" : "is-active"}"></i>`).join("")}</div>` : ""}
+    ${imgs.length + (p.video ? 1 : 0) > 1 ? `<button class="gallery-nav prev" aria-label="Previous image">${icon("left")}</button><button class="gallery-nav next" aria-label="Next image">${icon("right")}</button>
+    <div class="gallery-thumbs" role="tablist">${imgs.map((src, i) => `<button class="${i ? "" : "is-active"}" data-index="${i}" aria-label="Show image ${i + 1}"><img src="${base}${encPath(thumb(p.images[i]))}" alt="" loading="lazy" width="120" height="160"></button>`).join("")}${videoThumb(p, base, imgs.length)}</div>
+    <div class="gallery-dots">${imgs.map((_, i) => `<i class="${i ? "" : "is-active"}"></i>`).join("")}${p.video ? `<i class=""></i>` : ""}</div>` : ""}
   </div>`;
 
   // Sets (e.g. Brush Family Set): customer chooses the colour of every item, using each item's own colour photos
