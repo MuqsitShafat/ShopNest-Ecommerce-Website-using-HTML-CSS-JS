@@ -314,6 +314,10 @@
 
   async function placeOrder() {
     if (placing) return;
+    // make sure the cart was checked against products.json first (e.g. a colour hidden because it is out of stock)
+    placing = true;
+    try { await window.SN.loadCatalog(); } catch (e) { /* offline: carry on */ }
+    placing = false;
     const items = Cart.get();
     if (!items.length) return;
     const cust = validate();

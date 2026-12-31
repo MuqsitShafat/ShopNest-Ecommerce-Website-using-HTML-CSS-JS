@@ -526,6 +526,18 @@
   const sBox = $("#search-results");
   let focusIdx = -1;
   // Items added before a price change keep the old price in localStorage: refresh them from products.json
+  // A colour with "hidden": true in products.json (e.g. XC-901 Aurora Red, out of stock) is taken off the site:
+  // no swatch, and its own photo is left out of the gallery, cards and quick view. Data and files stay as they are.
+  // Set "hidden" back to false (or delete it) to show the colour again. js/app.js does the same for the browser.
+  function hideColours(p) {
+    const gone = (p.colors || []).filter((c) => c.hidden);
+    if (!gone.length) return p;
+    const shown = p.colors.filter((c) => !c.hidden);
+    const keep = (i) => i === 0 || shown.some((c) => c.img === i) || !gone.some((c) => c.img === i); // the cover photo always stays
+    const map = [], images = [];
+    p.images.forEach((src, i) => { if (keep(i)) { map[i] = images.length; images.push(src); } });
+    return { ...p, images, colors: shown.map((c) => (c.img === undefined ? c : { ...c, img: map[c.img] })), _hiddenColours: gone.map((c) => c.name) };
+  }
   function syncCartPrices(list) {
     let items = Cart.get();
     let changed = false;
@@ -535,6 +547,14 @@
     items.forEach((i) => {
       const p = list.find((x) => x.id === i.id);
       if (p && p.freeDelivery && !i.freeShip) { i.freeShip = true; changed = true; } // e.g. Paper Soap Pack of 8
+      // a colour that was hidden (out of stock) after it went into the cart: switch to the first colour in stock
+      const nc = p && (p._hiddenColours || []).includes(i.color) && p.colors.find((c) => !c.soldOut);
+      if (nc) {
+        toast(`${i.color} is out of stock, so your ${p.name} was changed to ${nc.name}. You can change the colour at checkout.`);
+        i.color = nc.name; i.key = lineKey(i.id, i.color); i.colors = Array(i.qty).fill(i.color);
+        if (nc.img !== undefined && p.images[nc.img]) i.img = p.images[nc.img];
+        changed = true;
+      }
       if (p && p.mixedColours && i.color !== p.mixedColours) { i.color = p.mixedColours; i.key = lineKey(i.id, i.color); i.colors = Array(i.qty).fill(i.color); if (p.images && p.images[0]) i.img = p.images[0]; changed = true; }
       if (!p || i.lp || p.locationPricing) return; // city-priced deals are set at checkout
       const off = ((p.colors || []).find((c) => c.name === i.color) || {}).priceOff || 0; // e.g. "Any colour" Rs 50 off
@@ -552,7 +572,7 @@
     if (!catalogPromise) {
       catalogPromise = fetch(BASE + "products.json")
         .then((r) => r.json())
-        .then((list) => (catalog = list.map((p) => ({ ...p, _s: [p.name, p.keywords || "", p.tagline, p.category, ...(p.colors || []).map((c) => c.name)].join(" ").toLowerCase() }))))
+        .then((list) => (catalog = list.map(hideColours).map((p) => ({ ...p, _s: [p.name, p.keywords || "", p.tagline, p.category, ...(p.colors || []).map((c) => c.name)].join(" ").toLowerCase() }))))
         .then((list) => { syncCartPrices(list); return list; })
         .catch(() => (catalog = []));
     }

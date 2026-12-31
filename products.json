@@ -1827,7 +1827,9 @@
     "colors": [
       {
         "name": "Aurora Red",
-        "img": 2
+        "img": 2,
+        "hidden": true,
+        "_note": "Aurora Red hidden - out of stock. Set \"hidden\" to false to restock (show it again)."
       },
       {
         "name": "Glacier White",

@@ -17,7 +17,21 @@ const G = require("./guides-pages");
 const { rs, productUrl, collectionUrl, catBySlug, encPath, discountPct } = require("./lib");
 
 const ROOT = path.resolve(__dirname, "..");
-const allProducts = JSON.parse(fs.readFileSync(path.join(ROOT, "products.json"), "utf8"));
+// A colour with "hidden": true in products.json (e.g. XC-901 Aurora Red, out of stock) is taken off the site:
+// no swatch, and its own photo is left out of the gallery, cards and quick view. Data and files stay as they are.
+// Set "hidden" back to false (or delete it) to show the colour again. js/app.js does the same for the browser.
+function hideColours(p) {
+  const gone = (p.colors || []).filter((c) => c.hidden);
+  if (!gone.length) return p;
+  const shown = p.colors.filter((c) => !c.hidden);
+  const keep = (i) => i === 0 || shown.some((c) => c.img === i) || !gone.some((c) => c.img === i); // the cover photo always stays
+  const map = [], images = [];
+  p.images.forEach((src, i) => { if (keep(i)) { map[i] = images.length; images.push(src); } });
+  // the "Colours" line in Specifications leaves the hidden colour out too
+  const specs = (p.specs || []).map(([k, v]) => (/^colou?rs?$/i.test(k) ? [k, v.split(/\s*,\s*/).filter((n) => !gone.some((c) => c.name === n)).join(", ")] : [k, v]));
+  return { ...p, images, specs, colors: shown.map((c) => (c.img === undefined ? c : { ...c, img: map[c.img] })), _hiddenColours: gone.map((c) => c.name) };
+}
+const allProducts = JSON.parse(fs.readFileSync(path.join(ROOT, "products.json"), "utf8")).map(hideColours);
 // "hidden": true keeps a product's data in products.json but takes it off the whole site.
 // Its old address forwards to "hiddenRedirect" (another product id), or to the shop. Delete the two lines to bring it back.
 // "hiddenImages": [...] lists photo files of a product that are kept on the server but NOT shown anywhere on the site
