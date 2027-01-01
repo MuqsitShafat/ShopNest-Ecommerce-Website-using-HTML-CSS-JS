@@ -1767,6 +1767,7 @@
     "ratingCount": 64,
     "images": [
       "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb.jpg",
+      "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (1).jpg",
       "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (4).jpg",
       "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (5).jpg",
       "images/XC-901 Magnetic Oil Dispensing Massage Comb/XC-901 Magnetic Oil Dispensing Massage Comb (6).jpg"
@@ -1829,17 +1830,17 @@
     "colors": [
       {
         "name": "Aurora Red",
-        "img": 2,
+        "img": 3,
         "hidden": true,
         "_note": "Aurora Red hidden - out of stock. Set \"hidden\" to false to restock (show it again)."
       },
       {
         "name": "Glacier White",
-        "img": 1
+        "img": 2
       },
       {
         "name": "Aesthetic Purple",
-        "img": 3
+        "img": 4
       }
     ],
     "offerTag": "Limited Time Offer"
